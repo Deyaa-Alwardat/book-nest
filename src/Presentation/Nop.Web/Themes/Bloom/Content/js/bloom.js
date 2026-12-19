@@ -320,3 +320,76 @@
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
+
+
+/* Book Nest About: one-time entrance motion */
+(function () {
+    function initAboutMotion() {
+        var about = document.querySelector('.bn-about-editorial');
+        if (!about || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('bn-about-in');
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -36px 0px', threshold: 0.1 });
+
+        about.querySelectorAll('.bn-about-origin, .bn-about-collections, .bn-about-helper')
+            .forEach(function (section) {
+                // Leave sections already fully visible in their final position.
+                if (section.getBoundingClientRect().bottom > window.innerHeight - 36) {
+                    observer.observe(section);
+                }
+            });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAboutMotion, { once: true });
+    } else {
+        initAboutMotion();
+    }
+}());
+
+
+/* Book Nest: keep the native image tooltip from covering the cart row. */
+(function () {
+  function cleanCartPictureTitles() {
+    document.querySelectorAll('.shopping-cart-page table.cart td.product-picture > a > img[title], .home-page-product-grid .product-item .picture a[title], .home-page-product-grid .product-item .picture img[title]')
+      .forEach(function (image) { image.removeAttribute('title'); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', cleanCartPictureTitles, { once: true });
+  } else {
+    cleanCartPictureTitles();
+  }
+}());
+
+
+/* Book Nest: preserve the order review sequence for keyboard and screen reader users. */
+(function () {
+  function arrangePayPalReview() {
+    var form = document.querySelector('.order-confirm-page #confirm-order-form');
+    if (!form || !form.querySelector('input[name="OrderGuid"]')) return;
+    var pane = form.closest('.section.confirm-order');
+    var layout = pane && pane.parentElement;
+    var summary = layout && layout.querySelector(':scope > .order-summary');
+    if (!summary) return;
+    summary.after(pane);
+    var arabic = /^ar(?:-|$)/i.test(document.documentElement.lang) || document.documentElement.dir === 'rtl';
+    function addReviewHeading(parent, className, title) {
+      if (!parent || parent.querySelector('.' + className)) return;
+      var h = document.createElement('h2');
+      h.className = 'bn-review-heading ' + className;
+      h.textContent = title;
+      parent.prepend(h);
+    }
+    addReviewHeading(summary.querySelector('#shopping-cart-form > .table-wrapper'), 'bn-review-items', arabic ? '\u0645\u0646\u062a\u062c\u0627\u062a \u0627\u0644\u0637\u0644\u0628' : 'Items in your order');
+    addReviewHeading(summary.querySelector('#shopping-cart-form .cart-footer > .totals'), 'bn-review-total', arabic ? '\u0645\u0644\u062e\u0635 \u0627\u0644\u0645\u0628\u0644\u063a' : 'Order totals');
+    summary.querySelectorAll('.order-review-data li.fax').forEach(function (row) {
+      if (/[:：]\s*$/.test(row.textContent.trim())) row.hidden = true;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrangePayPalReview, { once: true });
+  else arrangePayPalReview();
+}());

@@ -1,0 +1,155 @@
+@model TopicModel
+@inject Nop.Core.IWorkContext bnWorkContext
+
+@using Nop.Core.Domain.Seo
+@using Nop.Core.Domain.Topics
+@using Nop.Services.Helpers
+
+@inject IWebHelper webHelper
+@inject SeoSettings seoSettings
+
+@{
+    var isPopup = ViewBag.IsPopup ?? false;
+    var bnAbout = !isPopup && !Model.IsPasswordProtected && string.Equals(Model.SeName, "about-us", StringComparison.OrdinalIgnoreCase);
+    var bnArabic = bnAbout && (await bnWorkContext.GetWorkingLanguageAsync()).Rtl;
+
+    if (!isPopup)
+    {
+        Layout = "_ColumnsOne";
+    }
+
+    if (!Model.IsPasswordProtected)
+    {
+        //title
+        NopHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Title);
+        //meta
+        NopHtml.AddMetaDescriptionParts(Model.MetaDescription);
+        NopHtml.AddMetaKeywordParts(Model.MetaKeywords);
+    }
+
+    if (seoSettings.CanonicalUrlsEnabled)
+    {
+        var topicUrl = (await NopUrl.RouteGenericUrlAsync<Topic>(new { SeName = Model.SeName }, webHelper.GetCurrentRequestProtocol())).ToLowerInvariant();
+        NopHtml.AddCanonicalUrlParts(topicUrl, seoSettings.QueryStringInCanonicalUrlsEnabled);
+    }
+
+    //page class
+    NopHtml.AppendPageCssClassParts("html-topic-page");
+}
+@if (Model.IsPasswordProtected)
+{
+    <script asp-location="Footer">
+        $(function() {
+            $('#button-password').on('click', function () {
+                var postData = {
+                    id: $("#topic-@Model.Id").val(),
+                    password: $('#password').val()
+                };
+                addAntiForgeryToken(postData);
+
+                $.ajax({
+                    cache: false,
+                    type: "POST",
+                    url: "@Url.RouteUrl(NopRouteNames.Ajax.TOPIC_AUTHENTICATE)",
+                    data: postData,
+                    dataType: "json",
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.Authenticated) {
+                            $('#ph-topic #ph-title h1').html(data.Title);
+                            if ($('#ph-topic #ph-title h1').text().length == 0) {
+                                $('#ph-title').hide();
+                            }
+                            $('#ph-topic .page-body').html(data.Body);
+                            $('#ph-password').hide();
+                            $('#ph-topic').show();
+                            //we need to re-run the validation plugin after the content is loaded after successful authentication
+                            $.validator.unobtrusive.parse('#ph-topic');
+                        }
+                        else {
+                            $('#password-error').text(data.Error).fadeIn("slow");
+                            $('#ph-password #password').select().focus();
+                        }
+                    }
+                });
+                return false;
+            });
+        });
+
+        $(function() {
+            $('#ph-topic').hide();
+            $('#ph-password #password').select().focus();
+        });
+    </script>
+    <div class="topic-password" id="ph-password">
+        <form asp-route="@NopRouteNames.Ajax.TOPIC_AUTHENTICATE" method="post" autocomplete="off">
+            <input asp-for="Id" id="topic-@Model.Id" type="hidden" />
+            <label for="password" class="enter-password-title">
+                @T("Topic.EnterPassword")
+            </label>
+            <div class="enter-password-form">
+                <input name="password" id="password" type="password" />
+                <button type="submit" id="button-password" class="button-1 topic-password-button">@T("Topic.Button")</button>
+            </div>
+            <div class="password-error" id="password-error" style="display: none;"></div>
+        </form>
+    </div>
+}
+<div class="page topic-page @(bnAbout ? "bn-support bn-about" : "")" id="ph-topic">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerTopicDetailsTop, additionalData = Model })
+    @if (bnAbout)
+    {
+        <header class="bn-support-head">
+            <div class="bn-support-copy">
+                <p class="bn-support-kicker">BOOK NEST</p>
+                <h1 id="ph-title">@(bnArabic ? "عن بوك نِست" : "About Book Nest")</h1>
+                <p>@(bnArabic ? "كتب وهدايا لمحبي القراءة، حتى لو ما بتعرف شو الكتب اللي عندهم." : "Books for your next read and gifts for the readers in your life.")</p>
+                <a class="button-1" href="@Url.Content("~/book-gifts")">@(bnArabic ? "تصفّح الهدايا" : "Explore gifts")</a>
+            </div>
+            <img src="@Url.Content("~/Themes/Bloom/Content/images/booknest-reading-edit/books-category.webp")" alt="" width="960" height="720" decoding="async" />
+        </header>
+        <div class="page-body bn-about-story bn-about-editorial">
+            <section class="bn-about-origin" aria-labelledby="bn-about-origin-title">
+                <div>
+                    <p class="bn-support-kicker">@(bnArabic ? "القصة" : "THE STORY")</p>
+                    <h2 id="bn-about-origin-title">@(bnArabic ? "الفكرة بدأت بسؤال" : "It started with a question")</h2>
+                </div>
+                <div>
+                    <p class="bn-about-question">@(bnArabic ? "شو بتشتري لحدا بحب القراءة إذا ما بتعرف شو الكتب اللي عنده؟" : "What do you buy for a reader when you don’t know which books they already own?")</p>
+                    <p>@(bnArabic ? "بوك نِست يجمع الكتب والأشياء اللي بتخلي وقت القراءة أحلى. بتقدر تختار كتاب لنفسك، أو تلاقي هدية لقارئ من غير ما تضطر تخمّن شو قرأ قبل." : "Book Nest brings books and little reading comforts together in one store. Pick your next read, or give someone a gift they can enjoy with the books they already love.")</p>
+                </div>
+            </section>
+            <section class="bn-about-collections" aria-labelledby="bn-about-collections-title">
+                <p class="bn-support-kicker">@(bnArabic ? "أقسام المتجر" : "THE SHOP")</p>
+                <h2 id="bn-about-collections-title">@(bnArabic ? "استكشف الأقسام الأربعة" : "Explore the four collections")</h2>
+                <div class="bn-about-catalog">
+                    <a href="@Url.Content("~/books")"><span class="bn-about-index" aria-hidden="true">01</span><div><h3>@(bnArabic ? "الكتب" : "Books")</h3><p>@(bnArabic ? "خيال، غموض، تطوير ذات، وعلم نفس." : "Fantasy, mystery, self-development, and psychology.")</p></div><span class="bn-about-arrow" aria-hidden="true">→</span></a>
+                    <a href="@Url.Content("~/reading-accessories")"><span class="bn-about-index" aria-hidden="true">02</span><div><h3>@(bnArabic ? "إكسسوارات القراءة" : "Reading Accessories")</h3><p>@(bnArabic ? "فواصل وإضافات صغيرة بترافقك بكل قراءة." : "Bookmarks and small extras for everyday reading.")</p></div><span class="bn-about-arrow" aria-hidden="true">→</span></a>
+                    <a href="@Url.Content("~/cozy-time")"><span class="bn-about-index" aria-hidden="true">03</span><div><h3>@(bnArabic ? "ركن القراءة" : "Cozy Time")</h3><p>@(bnArabic ? "أكواب وإضاءات لركن القراءة." : "Mugs and reading lights for a cozy reading corner.")</p></div><span class="bn-about-arrow" aria-hidden="true">→</span></a>
+                    <a href="@Url.Content("~/book-gifts")"><span class="bn-about-index" aria-hidden="true">04</span><div><h3>@(bnArabic ? "هدايا القرّاء" : "Book Gifts")</h3><p>@(bnArabic ? "بوكسات هدايا ومجموعات جاهزة لمحبي الكتب." : "Gift boxes and sets for the book lovers in your life.")</p></div><span class="bn-about-arrow" aria-hidden="true">→</span></a>
+                </div>
+            </section>
+            <section class="bn-about-helper" aria-labelledby="bn-about-helper-title">
+                <div>
+                    <p class="bn-support-kicker">@(bnArabic ? "مساعد الهدايا" : "AI GIFT ASSISTANT")</p>
+                    <h2 id="bn-about-helper-title">@(bnArabic ? "مش عارف من وين تبدأ؟" : "Need a gift idea?")</h2>
+                    <p>@(bnArabic ? "احكي لمساعد الهدايا شو بحب الشخص وقديش ميزانيتك. بقترح عليك أفكار، وإنت بتختار." : "Tell the gift assistant what they like and what you’d like to spend. It suggests ideas, and you choose what feels right.")</p>
+                </div>
+                <div class="bn-about-example">
+                    <span>@(bnArabic ? "جرّب تسأل" : "TRY ASKING")</span>
+                    <p>@(bnArabic ? "بدي هدية لحدا بحب كتب الغموض." : "Can you suggest a gift for someone who loves mystery books?")</p>
+                    <a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)">@(bnArabic ? "بحاجة لمساعدة؟ تواصل معنا" : "Need more help? Contact us")</a>
+                </div>
+            </section>
+        </div>
+    }
+    else
+    {
+        <div class="page-title" id="ph-title">
+            <h1>@Model.Title</h1>
+        </div>
+        <div class="page-body">
+            @Html.Raw(Model.Body)
+        </div>
+    }
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerTopicDetailsBottom, additionalData = Model })
+</div>

@@ -1,0 +1,169 @@
+@model CustomerAddressListModel
+@inject Nop.Core.IWorkContext bnWorkContext
+@{
+    Layout = "_ColumnsTwo";
+    var bnArabic = (await bnWorkContext.GetWorkingLanguageAsync()).Rtl;
+
+    //title
+    NopHtml.AddTitleParts(T("PageTitle.Account").Text);
+    //page class
+    NopHtml.AppendPageCssClassParts("html-account-page");
+    NopHtml.AppendPageCssClassParts("html-address-list-page");
+}
+@section left
+{
+    @await Component.InvokeAsync(typeof(CustomerNavigationViewComponent), new { selectedTabId = CustomerNavigationEnum.Addresses })
+}
+<div class="page account-page address-list-page">
+    <div class="page-title">
+        <h1>@T("Account.MyAccount") - @T("Account.CustomerAddresses")</h1>
+    </div>
+    <div class="page-body">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerAddressesTop, additionalData = Model })
+        @if (Model.Addresses.Count > 0)
+        {
+                <div class="address-list">
+                    @for (var i = 0; i < Model.Addresses.Count; i++)
+                    {
+                        var address = Model.Addresses[i];
+                        <div class="section address-item">
+                            <h2 class="title">
+                                @address.FirstName @address.LastName
+                            </h2>
+                            <ul class="info">
+                                <li class="name">
+                                    @address.FirstName @address.LastName
+                                </li>
+                                <li class="email">
+                                    <label>@T("Address.Fields.Email"):</label>
+                                    @address.Email
+                                </li>
+                                @if (address.PhoneEnabled)
+                                {
+                                    <li class="phone">
+                                        <label>@T("Address.Fields.PhoneNumber"):</label>
+                                        @address.PhoneNumber
+                                    </li>
+                                }
+                                @if (address.FaxEnabled)
+                                {
+                                    <li class="fax">
+                                        <label>@T("Address.Fields.FaxNumber"):</label>
+                                        @address.FaxNumber
+                                    </li>
+                                }
+                                @if (address.CompanyEnabled && !string.IsNullOrEmpty(address.Company))
+                                {
+                                    <li class="company">@address.Company</li>
+                                }
+                                @foreach(var item in address.AddressFields)
+                                {
+                                    <li class=@item.Key.ToString().ToLower()>@item.Value</li>
+                                }
+                                @if (!string.IsNullOrEmpty(address.FormattedCustomAddressAttributes))
+                                {
+                                    <li class="custom-attributes-view">
+                                        @Html.Raw(address.FormattedCustomAddressAttributes)
+                                    </li>
+                                }
+                            </ul>
+                            <div class="buttons">
+                            <button type="button" class="button-2 edit-address-button" onclick="location.href = '@(Url.RouteUrl(NopRouteNames.Standard.CUSTOMER_ADDRESS_EDIT, new { addressId = address.Id }))'">@T("Common.Edit")</button>
+
+                                <button type="button" class="button-2 delete-address-button" data-bn-address-id="@address.Id">@T("Common.Delete")</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <dialog id="bn-address-delete-dialog" class="bn-delete-dialog" aria-labelledby="bn-address-delete-title" aria-describedby="bn-address-delete-description"
+                        data-delete-url="@Url.RouteUrl(NopRouteNames.Ajax.CUSTOMER_ADDRESS_DELETE)"
+                        data-delete-error="@(bnArabic ? "تعذر حذف العنوان. حاول مرة أخرى." : "Couldn’t delete the address. Please try again.")">
+                    <div class="bn-delete-mark" aria-hidden="true">!</div>
+                    <h2 id="bn-address-delete-title">@(bnArabic ? "حذف العنوان؟" : "Delete this address?")</h2>
+                    <p id="bn-address-delete-description">@(bnArabic ? "سيُزال العنوان من قائمة عناوينك المحفوظة." : "This will remove the address from your saved addresses.")</p>
+                    <p class="bn-delete-error" hidden role="alert"></p>
+                    <form method="dialog" class="bn-delete-actions">
+                        <button type="submit" class="button-2 bn-delete-cancel" value="cancel" autofocus>@(bnArabic ? "إلغاء" : "Cancel")</button>
+                        <button type="button" class="button-1 bn-delete-confirm">@(bnArabic ? "حذف العنوان" : "Delete address")</button>
+                    </form>
+                </dialog>
+                <script asp-location="Footer">
+                    $(function () {
+                        var dialog = document.getElementById('bn-address-delete-dialog');
+                        var list = document.querySelector('.address-list-page .address-list');
+                        if (!dialog || !list) return;
+
+                        var deleteButton = dialog.querySelector('.bn-delete-confirm');
+                        var cancelButton = dialog.querySelector('.bn-delete-cancel');
+                        var errorMessage = dialog.querySelector('.bn-delete-error');
+                        var addressId = null;
+                        var trigger = null;
+                        var pending = false;
+
+                        list.addEventListener('click', function (event) {
+                            var button = event.target.closest('.delete-address-button[data-bn-address-id]');
+                            if (!button || !list.contains(button) || pending || dialog.open) return;
+                            addressId = Number(button.dataset.bnAddressId);
+                            if (!Number.isSafeInteger(addressId) || addressId < 1 || !dialog.showModal) return;
+                            trigger = button;
+                            errorMessage.hidden = true;
+                            dialog.showModal();
+                            cancelButton.focus();
+                        });
+
+                        dialog.addEventListener('cancel', function (event) {
+                            if (pending) event.preventDefault();
+                        });
+
+                        dialog.addEventListener('close', function () {
+                            addressId = null;
+                            if (trigger && document.contains(trigger)) trigger.focus();
+                            trigger = null;
+                        });
+
+                        function showFailure() {
+                            pending = false;
+                            deleteButton.disabled = false;
+                            cancelButton.disabled = false;
+                            errorMessage.textContent = dialog.dataset.deleteError;
+                            errorMessage.hidden = false;
+                            cancelButton.focus();
+                        }
+
+                        deleteButton.addEventListener('click', function () {
+                            if (!dialog.open || pending || !addressId) return;
+                            pending = true;
+                            deleteButton.disabled = true;
+                            cancelButton.disabled = true;
+                            errorMessage.hidden = true;
+                            var postData = { addressId: addressId };
+                            addAntiForgeryToken(postData);
+
+                            $.ajax({
+                                cache: false,
+                                type: 'POST',
+                                url: dialog.dataset.deleteUrl,
+                                data: postData,
+                                dataType: 'json',
+                                success: function (data) {
+                                    if (data && data.redirect) location.href = data.redirect;
+                                    else showFailure();
+                                },
+                                error: showFailure
+                            });
+                        });
+                    });
+                </script>
+        }
+        else
+        {
+            <div class="no-data">
+                @T("Account.CustomerAddresses.NoAddresses")
+            </div>
+        }
+        <div class="add-button">
+            <button type="button" class="button-1 add-address-button" onclick="location.href='@Url.RouteUrl(NopRouteNames.Standard.CUSTOMER_ADDRESS_ADD)'">@T("Common.AddNew")</button>
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerAddressesBottom, additionalData = Model })
+    </div>
+</div>

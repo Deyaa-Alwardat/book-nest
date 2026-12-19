@@ -1,0 +1,30 @@
+@model CheckoutCompletedModel
+@{
+    Layout = "_ColumnsOne";
+    NopHtml.AddTitleParts(T("PageTitle.Checkout").Text);
+    NopHtml.AppendPageCssClassParts("html-checkout-page");
+    NopHtml.AppendPageCssClassParts("html-order-completed-page");
+}
+<div class="page checkout-page order-completed-page bn-receipt-page">
+    @if (!Model.OnePageCheckoutEnabled)
+    {
+        @await Component.InvokeAsync(typeof(CheckoutProgressViewComponent), new { step = CheckoutProgressStep.Complete })
+    }
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutCompletedTop, additionalData = Model })
+    <section class="bn-receipt" aria-labelledby="bn-receipt-title">
+        <div class="bn-receipt-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+        </div>
+        <h1 id="bn-receipt-title">@T("Checkout.ThankYou")</h1>
+        <p class="bn-receipt-lead">@T("Checkout.YourOrderHasBeenSuccessfullyProcessed")</p>
+        <div class="bn-receipt-number">
+            <span>@T("Checkout.OrderNumber")</span>
+            <strong dir="auto">@Model.CustomOrderNumber</strong>
+        </div>
+        <div class="bn-receipt-actions">
+            <a class="button-1 bn-receipt-primary" href="@Url.RouteUrl(NopRouteNames.Standard.ORDER_DETAILS, new { orderID = Model.OrderId })">@T("PageTitle.OrderDetails")</a>
+            <a class="button-2 bn-receipt-secondary" href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">@T("ShoppingCart.ContinueShopping")</a>
+        </div>
+    </section>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutCompletedBottom, additionalData = Model })
+</div>

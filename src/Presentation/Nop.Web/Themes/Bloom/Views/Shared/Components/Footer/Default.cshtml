@@ -1,4 +1,5 @@
-﻿@model FooterModel
+@model FooterModel
+@{ var bnArabic = (await workContext.GetWorkingLanguageAsync()).Rtl; }
 
 @using Nop.Core
 @using Nop.Core.Domain.Tax
@@ -43,20 +44,33 @@
             </div>
         </div>
     </section>
-    <section class="footer-upper">
-        <div class="bloom-footer-about">
+    <section class="footer-upper bn-footer">
+        <div class="bn-footer-brand">
             <div class="bloom-footer-about__name">@Model.StoreName</div>
             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_footer_about", additionalData = Model })
-            <div class="footer-block follow-us">
-                <div class="social">
-                    <h2 class="title">
-                        @T("Footer.FollowUs")
-                    </h2>
-                    @await Component.InvokeAsync(typeof(SocialButtonsViewComponent))
-                </div>
-            </div>
         </div>
-        @await Component.InvokeAsync(typeof(FooterMenuViewComponent))
+        <nav aria-label="@(bnArabic ? "تسوّق" : "Shop")">
+            <h2>@(bnArabic ? "تسوّق" : "Shop")</h2>
+            <ul>
+                <li><a href="@Url.Content("~/books")">@(bnArabic ? "الكتب" : "Books")</a></li>
+                <li><a href="@Url.Content("~/reading-accessories")">@(bnArabic ? "إكسسوارات القراءة" : "Reading Accessories")</a></li>
+                <li><a href="@Url.Content("~/cozy-time")">@(bnArabic ? "ركن القراءة" : "Cozy Time")</a></li>
+                <li><a href="@Url.Content("~/book-gifts")">@(bnArabic ? "هدايا القرّاء" : "Book Gifts")</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="@(bnArabic ? "عن المتجر والمساعدة" : "About and help")">
+            <h2>@(bnArabic ? "عن المتجر والمساعدة" : "About & help")</h2>
+            <ul>
+                <li><a href="@Url.Content("~/about-us")">@(bnArabic ? "عن بوك نِست" : "About Book Nest")</a></li>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)">@T("ContactUs")</a></li>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_ORDERS)">@(bnArabic ? "طلباتي" : "My orders")</a></li>
+                <li><a href="@Url.Content("~/shipping-returns")">@(bnArabic ? "الشحن والإرجاع" : "Shipping & returns")</a></li>
+            </ul>
+        </nav>
+        <nav class="bn-footer-policies" aria-label="@(bnArabic ? "السياسات" : "Store policies")">
+            <a href="@Url.Content("~/privacy-notice")">@(bnArabic ? "الخصوصية" : "Privacy")</a>
+            <a href="@Url.Content("~/conditions-of-use")">@(bnArabic ? "شروط الاستخدام" : "Terms of use")</a>
+        </nav>
     </section>
     <section class="footer-lower">
         <div class="footer-info">

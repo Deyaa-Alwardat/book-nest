@@ -3527,3 +3527,769 @@ html.bloom-container-full .admin-header-links { width: 100%; }
 .category-page .sub-category-grid .item-box :is(.picture,.title) a:focus-visible {
   outline-offset: -3px;
 }
+
+/* Book Nest homepage category cards: restore the original photo silhouette */
+.home-page .bloom-home-categories .home-page-category-grid .item-box .picture {
+    height: auto !important;
+    aspect-ratio: 224 / 276 !important;
+    border-radius: 50% 50% 0 0 / 40.58% 40.58% 0 0 !important;
+    overflow: hidden;
+}
+.home-page .bloom-home-categories .home-page-category-grid .item-box .picture > a,
+.home-page .bloom-home-categories .home-page-category-grid .item-box .picture img {
+    border-radius: inherit !important;
+}
+
+/* Book Nest storefront: no decorative link underlines */
+body a:any-link {
+  text-decoration: none !important;
+}
+.bloom-header-wrap .menu .menu__link::before,
+.bloom-drawer .menu .menu__link::before {
+  content: none !important;
+}
+body a:any-link:focus-visible {
+  outline: 2px solid var(--bloom-primary, #70364A);
+  outline-offset: 3px;
+}
+
+
+/* Book Nest: storefront footer and editorial support pages */
+.footer .bn-footer {
+  display:grid; grid-template-columns:minmax(0,1.35fr) 1fr 1fr; gap:20px clamp(24px,6vw,90px);
+  padding-block:clamp(32px,5vw,60px) 22px;
+}
+.bn-footer h2 { font-family:var(--bloom-font-heading); margin:0 0 12px; font-size:1.35rem; color:var(--bloom-text); }
+.bn-footer p { margin:8px 0 0; color:var(--bloom-text-muted); }
+.bn-footer ul { list-style:none; padding:0; margin:0; display:grid; gap:4px; }
+.bn-footer li a { display:inline-flex; align-items:center; min-height:28px; color:var(--bloom-text-muted); }
+.bn-footer a:hover { color:var(--bloom-primary); }
+.bn-footer-policies { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:9px 22px; padding-top:15px; color:var(--bloom-text-muted); font-size:.9rem; }
+.bn-support { max-width:1120px; margin-inline:auto; min-width:0; }
+.bn-support .bn-support-head {
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:stretch;
+  border-radius:24px; overflow:hidden; background:#f3e9e0; color:#382820; margin:0 0 clamp(22px,4vw,44px);
+}
+.bn-support .bn-support-copy { padding:clamp(24px,5vw,64px); align-self:center; }
+.bn-support-kicker { color:#70364a; letter-spacing:.17em; font-size:.76rem; font-weight:750; }
+.bn-support .bn-support-head h1 { margin:10px 0 14px; font-family:var(--bloom-font-heading); font-size:clamp(2rem,4.5vw,3.65rem); line-height:1.08; }
+.bn-support .bn-support-copy p:not(.bn-support-kicker) { max-width:40ch; margin:0 0 20px; }
+.bn-support .bn-support-head img { width:100%; height:100%; min-height:245px; max-height:360px; object-fit:cover; display:block; }
+.bn-support.bn-about .page-body { max-width:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.bn-about-story section, .bn-contact .page-body { padding:clamp(18px,3.5vw,42px); background:#fffcf9; border:1px solid #e9dcd3; border-radius:20px; }
+.bn-about-story section h2 { margin:0 0 10px !important; font-family:var(--bloom-font-heading); color:#70364a; }
+.bn-about-story section p { margin:0; line-height:1.65; }
+.bn-contact .page-body { max-width:850px; margin-inline:auto; }
+.bn-contact .bn-contact-note { color:#654e4e; margin:0 0 20px; padding:12px 14px; background:#f7eee8; border-radius:10px; }
+.bn-contact .fieldset,.bn-contact .form-fields { border:0; background:none; padding:0; box-shadow:none; }
+.bn-contact form .inputs { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px; text-align:start; }
+.bn-contact form .inputs > label { grid-column:1/-1; text-align:start; width:auto; font-weight:650; margin:0; }
+.bn-contact form .inputs :is(input:not([type=checkbox]):not([type=radio]),textarea) { width:100%; max-width:none; min-width:0; }
+.bn-contact form .inputs .field-validation-error { grid-column:1/-1; }
+.bn-contact form textarea { min-height:135px; resize:vertical; }
+.bn-contact .contact-us-button { min-width:148px; }
+@media(max-width:680px) {
+  .footer .bn-footer { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; }
+  .bn-footer-brand { grid-column:1/-1; }
+  .bn-support .bn-support-head,.bn-support.bn-about .page-body { grid-template-columns:minmax(0,1fr); }
+  .bn-support .bn-support-head img { min-height:0; height:190px; }
+  .bn-contact .contact-us-button { width:100%; }
+}
+
+.bn-contact .bn-contact-title { margin:0 0 14px; color:#382820; font-family:var(--bloom-font-heading); font-size:clamp(2rem,4vw,3rem); line-height:1.12; }
+
+
+/* Book Nest About: story, catalog and gift guidance */
+.bn-support.bn-about .bn-about-editorial { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(32px,5vw,62px); }
+.bn-about-editorial .bn-about-origin {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:clamp(18px,4vw,58px);
+  background:none; border:0; border-radius:0; border-block:1px solid #e8d9cf; padding:clamp(20px,4vw,42px) clamp(0px,2vw,22px);
+}
+.bn-about-editorial h2 { font-size:clamp(1.55rem,3.2vw,2.5rem); line-height:1.12; }
+.bn-about-editorial .bn-about-question { font-family:var(--bloom-font-heading); color:#70364a; font-size:clamp(1.24rem,2.6vw,1.72rem); line-height:1.36; margin-bottom:12px; }
+.bn-about-editorial .bn-about-collections { border:0; background:none; border-radius:0; padding:0; }
+.bn-about-catalog { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.bn-about-catalog a { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:start; padding:clamp(12px,2vw,22px); background:#fffcf9; border:1px solid #e9dcd3; border-radius:14px; color:#70364a; }
+.bn-about-catalog a:hover { background:#f6ede7; border-color:#bc9093; }
+.bn-about-catalog h3 { font-family:var(--bloom-font-heading); font-size:clamp(1.1rem,1.8vw,1.45rem); margin:0 !important; }
+.bn-about-catalog p { color:#584746; margin:4px 0 0; line-height:1.4; }
+.bn-about-index { font-size:.78rem; color:#764756; padding-top:3px; }
+.bn-about-arrow { font-size:1.12rem; }
+[dir=rtl] .bn-about-arrow { transform:scaleX(-1); }
+.bn-about-editorial .bn-about-helper { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:clamp(16px,4vw,44px); align-items:center; background:#f1e4da; }
+.bn-about-example { background:#fffcf9; border-radius:14px; padding:clamp(14px,2.5vw,24px); }
+.bn-about-example span { font-size:.75rem; letter-spacing:.1em; font-weight:700; color:#70364a; }
+.bn-about-example p { margin:6px 0 8px; }
+.bn-about-example a { font-weight:650; display:inline-block; }
+@media(max-width:680px) {
+  .bn-about-editorial .bn-about-origin,.bn-about-editorial .bn-about-helper,.bn-about-catalog { grid-template-columns:minmax(0,1fr); }
+}
+
+
+/* Book Nest: compact cart and wishlist success confirmations */
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) {
+  --bn-toast-icon: var(--bloom-i-bag);
+  position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(calc(100vw - 28px),410px); min-height:70px; box-sizing:border-box;
+  margin:0;
+  padding-block:13px; padding-inline:62px 58px;
+  background:#fffaf6; color:#382820; border:1px solid #e5cfc8;
+  border-radius:15px; box-shadow:0 12px 28px rgba(56,40,32,.14);
+  font-size:14px; font-weight:520; line-height:1.55;
+}
+.bar-notification.success:has(.content a:is([href$="/wishlist"],[href*="/wishlist/"])) {
+  --bn-toast-icon:var(--bloom-i-heart);
+}
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::before,
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::after {
+  content:""; position:absolute; top:50%; transform:translateY(-50%); pointer-events:none;
+}
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::before {
+  inset-inline-start:14px; width:36px; height:36px; border-radius:50%; background:#f1e1df;
+}
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::after {
+  inset-inline-start:23px; width:18px; height:18px; background:#70364a;
+  -webkit-mask:var(--bn-toast-icon) center / contain no-repeat; mask:var(--bn-toast-icon) center / contain no-repeat;
+}
+.bar-notification.success .content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]) {
+  display:inline-block; border-radius:6px; padding:1px 6px; color:#70364a;
+  background:#f4e7e6; font-weight:750; text-decoration:none !important;
+}
+.bar-notification.success .content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]):hover { background:#e9d3d4; }
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) .close {
+  inset-inline-end:9px; width:38px; height:38px; background:#f6efea;
+}
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) .close:hover { background:#ecdfd8; }
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) .close::before { background:#70364a; }
+@media(max-width:520px) {
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) {
+    min-height:65px; padding-inline:56px 50px;
+  }
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) .close { inset-inline-end:6px; }
+}
+
+
+/* Book Nest About: one-time entrance motion */
+@keyframes bn-about-reveal {
+  from { opacity:.32; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .bn-about-editorial .bn-about-origin.bn-about-in > div,
+  .bn-about-editorial .bn-about-collections.bn-about-in > :is(.bn-support-kicker,h2),
+  .bn-about-editorial .bn-about-collections.bn-about-in .bn-about-catalog > a,
+  .bn-about-editorial .bn-about-helper.bn-about-in > div {
+    animation:bn-about-reveal 440ms cubic-bezier(.2,.75,.24,1) both;
+  }
+  .bn-about-editorial .bn-about-origin.bn-about-in > div:nth-child(2),
+  .bn-about-editorial .bn-about-helper.bn-about-in .bn-about-example { animation-delay:70ms; }
+  .bn-about-editorial .bn-about-collections.bn-about-in .bn-about-catalog > a:nth-child(1) { animation-delay:60ms; }
+  .bn-about-editorial .bn-about-collections.bn-about-in .bn-about-catalog > a:nth-child(2) { animation-delay:105ms; }
+  .bn-about-editorial .bn-about-collections.bn-about-in .bn-about-catalog > a:nth-child(3) { animation-delay:150ms; }
+  .bn-about-editorial .bn-about-collections.bn-about-in .bn-about-catalog > a:nth-child(4) { animation-delay:195ms; }
+  .bn-about-catalog a { transition:background-color .2s ease,border-color .2s ease; }
+  .bn-about-catalog .bn-about-arrow { transition:translate .2s ease; }
+  .bn-about-catalog a:focus-visible .bn-about-arrow { translate:4px 0; }
+  [dir="rtl"] .bn-about-catalog a:focus-visible .bn-about-arrow { translate:-4px 0; }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .bn-about-catalog a:hover .bn-about-arrow { translate:4px 0; }
+  [dir="rtl"] .bn-about-catalog a:hover .bn-about-arrow { translate:-4px 0; }
+}
+
+
+/* Book Nest: address removal confirmation only */
+.bn-delete-dialog {
+  position:fixed; inset:0; margin:auto; padding:clamp(20px,4vw,30px);
+  width:min(calc(100% - 32px),430px); max-width:none; max-height:calc(100% - 32px);
+  border:1px solid #e7d5cc; border-radius:20px; background:#fffaf6; color:#382820;
+  box-shadow:0 20px 64px rgba(49,24,32,.24); overflow:auto; text-align:start;
+}
+.bn-delete-dialog:not([open]) { display:none; }
+.bn-delete-dialog::backdrop { background:rgba(35,24,29,.43); }
+.bn-delete-mark { display:grid; place-items:center; width:37px; height:37px; border-radius:50%; margin-bottom:14px; background:#f2e1e1; color:#70364a; font-weight:800; font-size:1.2rem; }
+.bn-delete-dialog h2 { margin:0 0 7px; color:#70364a; font:400 clamp(1.5rem,3vw,2rem)/1.15 var(--bloom-font-heading, Georgia); }
+.bn-delete-dialog p { margin:0; color:#584746; line-height:1.5; }
+.bn-delete-dialog .bn-delete-error { margin-block-start:10px; color:#8c233c; font-weight:650; }
+.bn-delete-dialog .bn-delete-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:22px; }
+.bn-delete-dialog .bn-delete-actions button { min-height:42px; margin:0; padding:8px 16px; }
+.bn-delete-dialog .bn-delete-cancel { border:1px solid #bd9ba2; background:#fffaf6; color:#70364a; }
+.bn-delete-dialog button:focus-visible { outline:2px solid #70364a; outline-offset:2px; }
+
+
+/* Cart and wishlist: soft motion into the center. */
+@keyframes bn-confirm-at-center {
+  from { translate:0 8px; }
+  to { translate:0 0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) {
+    animation:bn-confirm-at-center 300ms cubic-bezier(.22,.7,.25,1) both;
+  }
+}
+
+
+/* Book Nest order history: clear, localized status badges and compact cards */
+html.html-order-list-page body .bn-order-history .order-list { gap:14px; }
+html.html-order-list-page body .bn-order-history .order-list .order-item {
+  --bn-order-ink:#514c52; --bn-order-bg:#f0ecee; --bn-order-border:#d8d0d4;
+  display:grid !important; grid-template-columns:minmax(0,1fr) auto; align-items:end; column-gap:20px; row-gap:14px;
+  padding:clamp(14px,2vw,24px) !important; border-radius:16px !important;
+  box-shadow:0 4px 14px rgba(70,35,43,.045) !important;
+}
+.bn-order-history .bn-order-head { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid #ebddd5; }
+html.html-order-list-page body .bn-order-history .order-list .order-item .title {
+  flex:auto; margin:0 !important; padding:0 !important; border:0 !important; font-size:clamp(1rem,1.6vw,1.25rem) !important;
+}
+html.html-order-list-page body .bn-order-history .order-item .order-status {
+  display:inline-flex; align-items:center; gap:7px; min-height:26px; padding:2px 10px; border:1px solid var(--bn-order-border); border-radius:999px;
+  background:var(--bn-order-bg); color:var(--bn-order-ink) !important; font-size:.83rem; line-height:1.35;
+}
+.bn-order-history .order-status::before { content:""; display:block; width:.43rem; height:.43rem; flex:0 0 .43rem; background:currentColor; border-radius:50%; }
+.bn-order-history .order-status.complete { --bn-order-ink:#18543e; --bn-order-bg:#e9f3ec; --bn-order-border:#bfd8c8; }
+.bn-order-history .order-status.processing { --bn-order-ink:#264e74; --bn-order-bg:#edf3f9; --bn-order-border:#c5d7e9; }
+.bn-order-history .order-status.pending { --bn-order-ink:#744909; --bn-order-bg:#fcf1d9; --bn-order-border:#edd6a5; }
+.bn-order-history .order-status.cancelled,.bn-order-history .order-status.canceled { --bn-order-ink:#8c233c; --bn-order-bg:#faebef; --bn-order-border:#eac2cd; }
+.bn-order-history .bn-order-facts { display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px 28px; margin:0; min-width:0; }
+.bn-order-facts dt { color:#6a5358; font-size:.83rem; margin:0 0 2px; }
+.bn-order-facts dd { margin:0; font-size:.97rem; color:#382820; overflow-wrap:anywhere; }
+html.html-order-list-page body .bn-order-history .order-item .buttons { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; margin:0 !important; }
+html.html-order-list-page body .bn-order-history .order-item .order-details-button {
+  background:#70364a !important; color:#fff !important; padding:7px 17px !important; min-height:40px;
+}
+html.html-order-list-page body .bn-order-history .order-item .order-details-button:hover { background:#592739 !important; }
+.bn-order-history .order-item .return-items-button { border-radius:999px; border-color:#d7bfc2; }
+@media(max-width:680px) {
+  html.html-order-list-page body .bn-order-history .order-list .order-item { grid-template-columns:minmax(0,1fr); row-gap:12px; }
+  html.html-order-list-page body .bn-order-history .order-item .buttons { justify-content:flex-start; }
+}
+
+
+/* Book Nest: one frame around cart thumbnails */
+.shopping-cart-page table.cart td.product-picture > a {
+  display: grid !important;
+  place-items: center;
+  inline-size: 90px !important;
+  block-size: 90px !important;
+  padding: 0 !important;
+  aspect-ratio: 1 !important;
+  background: #f4eee8 !important;
+  border: 1px solid #e8dbd2 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.shopping-cart-page table.cart td.product-picture > a > img {
+  display: block;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  max-block-size: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+@media (min-width: 768px) {
+  .shopping-cart-page table.cart td.product-picture { padding-inline-end: 24px; }
+}
+@media (max-width: 767px) {
+  .shopping-cart-page table.cart td.product-picture > a { inline-size: 76px !important; block-size: 76px !important; }
+}
+
+
+/* Book Nest: translucent scrim while a centered purchase action is confirmed. */
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) {
+  box-shadow: 0 16px 48px rgba(49,24,32,.20), 0 0 0 150vmax rgba(39,24,28,.44);
+}
+
+/* Book Nest: roomier centered confirmation, sized down on phones. */
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) {
+  width: min(calc(100vw - 32px), 660px) !important; max-width: none !important;
+  min-height: 128px !important;
+  padding-block: 23px;
+  padding-inline: 91px 82px;
+  font-size: 18px;
+}
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::before { inset-inline-start: 23px; width: 49px; height: 49px; }
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::after { inset-inline-start: 36.5px; width: 22px; height: 22px; }
+.bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) .close { inset-inline-end: 17px; width: 46px; height: 46px; }
+@media (max-width: 520px) {
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) { min-height: 96px !important; padding-block: 13px; padding-inline: 59px 54px; font-size: 15px; }
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::before { inset-inline-start: 12px; width: 36px; height: 36px; }
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"]))::after { inset-inline-start: 21px; width: 18px; height: 18px; }
+  .bar-notification.success:has(.content a:is([href$="/cart"],[href$="/wishlist"],[href*="/wishlist/"])) .close { inset-inline-end: 7px; width: 38px; height: 38px; }
+}
+
+
+/* Book Nest: cart payment preparation and summary */
+.shopping-cart-page .cart-footer > .cart-collaterals .deals {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+  background: #fffdfb;
+  border: 1px solid #e6d8d0;
+  border-radius: 20px;
+}
+.shopping-cart-page .cart-collaterals .deals > :is(.coupon-box,.giftcard-box) {
+  min-width: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: clamp(16px, 2.2vw, 28px) !important;
+}
+.shopping-cart-page .deals > .coupon-box + .giftcard-box { border-block-start: 1px solid #e6d8d0 !important; }
+.shopping-cart-page .deals :is(.coupon-box,.giftcard-box) > .title {
+  color: #613244;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  margin: 0 0 6px !important;
+}
+.shopping-cart-page .deals :is(.coupon-box,.giftcard-box) > .hint { margin-block-end: 12px; }
+.shopping-cart-page .deals .coupon-code {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 10px;
+  inline-size: 100%;
+  max-inline-size: 550px;
+}
+.shopping-cart-page .deals .coupon-code > input[type="text"] {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+}
+.shopping-cart-page .deals .coupon-code > button { min-block-size: 44px; white-space: nowrap; }
+.shopping-cart-page .deals .coupon-box > .current-code {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 5px 4px 12px;
+  margin-block-start: 12px;
+  max-inline-size: 550px;
+  box-sizing: border-box;
+  background: #f1f6ef;
+  color: #305442;
+  border: 1px solid #d6e3d7;
+  border-radius: 12px;
+}
+.shopping-cart-page .deals .applied-discount-code { overflow-wrap: anywhere; }
+.shopping-cart-page .deals .current-code .remove-discount-button {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 36px;
+  inline-size: 36px !important;
+  block-size: 36px !important;
+  min-inline-size: 36px !important;
+  min-block-size: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #d7b7bf !important;
+  border-radius: 50% !important;
+  background: #fff8f8 !important;
+  box-shadow: none !important;
+  color: #772b47 !important;
+}
+.shopping-cart-page .deals .current-code .remove-discount-button::before {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: currentColor !important;
+}
+.shopping-cart-page .deals .current-code .remove-discount-button:hover { background: #f3dfe4 !important; }
+.shopping-cart-page .deals .current-code .remove-discount-button:focus-visible {
+  outline: 2px solid #772b47;
+  outline-offset: 2px;
+}
+.shopping-cart-page .cart-footer > .totals {
+  padding: clamp(16px, 2.2vw, 28px) !important;
+  gap: 14px !important;
+  background: #fffdfb !important;
+  border: 1px solid #e6d8d0 !important;
+  border-radius: 20px !important;
+}
+.shopping-cart-page .cart-footer .total-info { margin: 0 !important; }
+.shopping-cart-page .cart-footer .cart-total { border: 0 !important; background: transparent !important; }
+.shopping-cart-page .cart-footer .cart-total td { padding-block: 7px; }
+.shopping-cart-page .cart-footer .cart-total .order-total td {
+  padding-block: 13px 9px;
+  border-top: 1px solid #e6d8d0;
+}
+.shopping-cart-page .cart-footer .terms-of-service {
+  margin: 0 !important;
+  padding: 12px 0 0;
+  border-top: 1px solid #e6d8d0;
+}
+.shopping-cart-page .cart-footer .checkout-buttons { margin: 0 !important; }
+.shopping-cart-page .cart-footer .addon-buttons:not(:empty) {
+  margin: 0 !important;
+  padding-block-start: 12px;
+  border-top: 1px solid #e6d8d0;
+}
+@media (min-width: 960px) {
+  .shopping-cart-page .cart-footer { grid-template-columns: minmax(0, 1fr) minmax(310px, 365px) !important; column-gap: clamp(20px, 3vw, 40px); }
+}
+@media (max-width: 959px) {
+  .shopping-cart-page .cart-footer { grid-template-columns: minmax(0, 1fr) !important; }
+  .shopping-cart-page .cart-footer > :is(.cart-collaterals,.totals) { grid-column: 1; grid-row: auto; position: static; }
+}
+@media (max-width: 420px) {
+  .shopping-cart-page .deals .coupon-code { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Book Nest: focus the standalone PayPal checkout page on summary and payment. */
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .page-title { margin-block-end: 20px !important; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2.4vw, 28px) !important;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data > :is(.order-summary,.payment-info) {
+  min-width: 0;
+  margin: 0 !important;
+  padding: clamp(14px, 2vw, 24px) !important;
+  border: 1px solid #e7d9d1 !important;
+  border-radius: 18px !important;
+  background: #fffdfb !important;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data > .order-summary { grid-column: 1; grid-row: 1; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data > .payment-info { grid-column: 1; grid-row: 2; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary > h2.title {
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #613244;
+  font-size: 1.25rem;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary .order-summary-content { gap: 12px !important; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary .cart-footer {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary .cart-footer > .totals {
+  position: static !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  gap: 0 !important;
+  background: #f7f0eb !important;
+  border-radius: 12px !important;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .cart-total { background: transparent !important; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .cart-total td { padding-block: 6px; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .cart-total .order-total td { padding-block: 10px 6px; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart :is(th,td) { padding-inline: 8px; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart td.product-picture > a {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart td.product-picture img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart td.product-picture { width: 68px; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data > .payment-info > .info {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .payment-info .paypal-button-container {
+  max-width: 420px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+}
+html:has(.payment-info-page > .checkout-data > .payment-info > .info .paypal-button-container) .bloom-newsletter-band { display: none !important; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary #shopping-cart-form { gap: 12px !important; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary .table-wrapper { margin-block-end: 0 !important; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary .cart-options:not(:has(> *)) { display: none; }
+.payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary .cart-footer > .totals { max-width: none !important; }
+@media (min-width: 1060px) {
+  .payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data { grid-template-columns: minmax(0, 1fr) minmax(290px, 340px); }
+  .payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) > .checkout-data > .payment-info { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 767px) {
+  .payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart tr { grid-template-columns: 58px minmax(0, 1fr); padding-inline-end: 12px; }
+  .payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart :is(th,td) { padding-inline: 0; }
+  .payment-info-page:has(> .checkout-data > .payment-info > .info .paypal-button-container) .order-summary table.cart td.product-picture { width: 58px; }
+}
+
+
+/* Book Nest: standalone PayPal order review */
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) > .checkout-data { display: flex !important; flex-direction: column; gap: 18px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) > .checkout-data > .order-summary { order: 0; margin: 0 !important; min-width: 0; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) > .checkout-data > .confirm-order {
+  order: 1;
+  margin: 0 !important;
+  padding: 14px 18px;
+  border: 1px solid #e6d8d0;
+  border-radius: 16px;
+  background: #fffdfb;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order #confirm-order-form { display: grid; gap: 12px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order .buttons { display: flex; justify-content: center !important; margin: 0; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order-next-step-button { min-width: 164px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-summary-content { gap: 16px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-summary-content > .order-review-data { gap: 14px; margin: 0; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data > div { padding: clamp(14px, 2vw, 22px); background: #fffdfb; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data .title { color: #613244; font-size: 1.1rem; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data .info-list { gap: 1px; font-size: .89rem; line-height: 1.45; overflow-wrap: anywhere; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data .fax[hidden] { display: none !important; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data :is(.payment-method-info,.shipping-method-info) {
+  margin-block-start: 12px;
+  padding-block-start: 10px;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form { display: grid !important; gap: 16px !important; align-items: start; min-width: 0; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form > .table-wrapper { margin: 0 !important; min-width: 0; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form > .cart-options:not(:has(> :not(.common-buttons), > .common-buttons > *)) { display: none !important; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form > .cart-footer { display: block !important; min-width: 0; margin: 0 !important; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .cart-footer > .totals {
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+  padding: 14px 17px !important;
+  border: 1px solid #e6d8d0;
+  border-radius: 16px !important;
+  background: #f7f0eb !important;
+  margin: 0 !important;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .cart-total { background: transparent !important; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .cart-total td { padding-block: 6px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .cart-total .order-total td { padding-block: 10px 5px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) table.cart td.product-picture > a { width: 62px; height: 62px; padding: 0; overflow: hidden; border-radius: 10px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) table.cart td.product-picture img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; mix-blend-mode: normal; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) table.cart td.product-picture { width: 70px; }
+html:has(.order-confirm-page #confirm-order-form input[name="OrderGuid"]) .bloom-newsletter-band { display: none !important; }
+@media (min-width: 1060px) {
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form { grid-template-columns: minmax(0, 1fr) minmax(275px, 340px); }
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form > :not(.table-wrapper,.cart-footer) { grid-column: 1/-1; }
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form > .table-wrapper { grid-column: 1; }
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) #shopping-cart-form > .cart-footer { grid-column: 2; }
+}
+@media (max-width: 767px) {
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) table.cart tr { grid-template-columns: 62px minmax(0, 1fr); padding-inline-end: 12px; }
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order-next-step-button { width: 100%; }
+}
+
+
+/* Book Nest: order review section icons and alignment */
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) {
+  --bn-review-pin: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010c0%205-8%2010-8%2010S4%2015%204%2010a8%208%200%201%201%2016%200Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3C%2Fsvg%3E");
+  --bn-review-truck: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%205h13v11H2zM15%209h4l3%204v3h-7%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+  --bn-review-card: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M2%2010h20m-15%205h3%22%2F%3E%3C%2Fsvg%3E");
+  --bn-review-box: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5ZM3%208l9%205%209-5m-9%205v8m-4.5-15.5%209%205%22%2F%3E%3C%2Fsvg%3E");
+  --bn-review-receipt: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h14v18l-3.5-2-3.5%202-3.5-2L5%2021V3Zm4%205h6m-6%204h6%22%2F%3E%3C%2Fsvg%3E");
+  --bn-review-confirm: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%2012%204%204%2010-10%22%2F%3E%3C%2Fsvg%3E");
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data > div {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .order-review-data :is(.payment-method-info,.shipping-method-info) {
+  margin-block-start: 0;
+  padding-block-start: 12px;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) :is(.order-review-data .title, .bn-review-heading) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: #613244;
+  font: 600 clamp(1rem,1.6vw,1.16rem)/1.3 var(--bloom-font-heading, Georgia, serif);
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) :is(.order-review-data .title, .bn-review-heading)::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  background: #793b52;
+  mask: var(--bn-review-mark) center / contain no-repeat;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .billing-info .title { --bn-review-mark: var(--bn-review-pin); }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .shipping-info .title { --bn-review-mark: var(--bn-review-pin); }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .payment-method-info .title { --bn-review-mark: var(--bn-review-card); }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .shipping-method-info .title { --bn-review-mark: var(--bn-review-truck); }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .bn-review-items { --bn-review-mark: var(--bn-review-box); }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .bn-review-total { --bn-review-mark: var(--bn-review-receipt); }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .table-wrapper > .bn-review-items {
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 16px;
+  background: #fffdfb;
+  border-block-end: 1px solid #e7d9d1;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .cart-footer > .totals > .bn-review-total {
+  min-height: 28px;
+  padding-block-end: 10px;
+  border-block-end: 1px solid #e7d9d1;
+}
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order .confirm-order-next-step-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+.order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order .confirm-order-next-step-button::before { content: ""; width: 17px; height: 17px; background: currentColor; mask: var(--bn-review-confirm) center / contain no-repeat; }
+@media (min-width: 1060px) {
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .confirm-order .confirm-order-next-step-button { inline-size: min(100%, 302px); }
+}
+@media (max-width: 767px) {
+  .order-confirm-page:has(#confirm-order-form input[name="OrderGuid"]) .table-wrapper > .bn-review-items { border: 0; border-radius: 10px; margin-block-end: 8px; }
+}
+
+
+/* Book Nest: checkout completion receipt */
+.bn-receipt-page .bn-receipt {
+  position: relative;
+  isolation: isolate;
+  inline-size: min(100%, 640px);
+  margin: clamp(18px, 4vw, 42px) auto;
+  padding: clamp(22px, 5vw, 52px);
+  box-sizing: border-box;
+  background: #fffdfb;
+  border: 1px solid #e6d8d0;
+  border-block-start: 4px solid #74394e;
+  border-radius: 22px;
+  box-shadow: 0 18px 52px rgba(62,35,33,.08);
+  text-align: center;
+}
+.bn-receipt-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 17px;
+  border: 1px solid #cbded2;
+  border-radius: 50%;
+  background: #ebf4ec;
+  color: #246045;
+}
+.bn-receipt h1 { margin: 0; color: #412d30; font-size: clamp(2rem,5vw,3rem); line-height: 1.08; }
+.bn-receipt-lead { max-width: 40ch; margin: 11px auto 0; color: #665155; font-size: 1rem; }
+.bn-receipt-number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  margin: 24px auto 0;
+  padding: 13px 16px;
+  background: #f7eee9;
+  border: 1px solid #ebdcd4;
+  border-radius: 12px;
+  text-align: start;
+  color: #654750;
+}
+.bn-receipt-number strong { color: #67334a; font-size: 1.25rem; line-height: 1.1; overflow-wrap: anywhere; }
+.bn-receipt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-block-start: 20px; }
+.bn-receipt-actions a {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 9px 18px;
+  border: 1px solid #70364a;
+  border-radius: 999px;
+  font-weight: 650;
+}
+.bn-receipt-actions .bn-receipt-primary { background: #70364a !important; color: #fff !important; }
+.bn-receipt-actions .bn-receipt-primary:hover { background: #5e293c !important; }
+.bn-receipt-actions .bn-receipt-secondary { background: transparent !important; color: #70364a !important; }
+.bn-receipt-actions .bn-receipt-secondary:hover { background: #f5ebe6 !important; }
+.html-order-completed-page .bloom-newsletter-band { display: none !important; }
+@media (max-width: 460px) {
+  .bn-receipt-actions { display: grid; }
+}
+
+
+/* Book Nest: customer order details dashboard */
+.bn-order-detail {
+  --bn-detail-print: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209V3h12v6M6%2018H3V9h18v9h-3m-12-4h12v7H6z%22%2F%3E%3C%2Fsvg%3E");
+  --bn-detail-file: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203h8l4%204v14H6zM14%203v5h4M9%2012h6m-6%204h6%22%2F%3E%3C%2Fsvg%3E");
+  --bn-detail-pin: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010c0%205-8%2010-8%2010S4%2015%204%2010a8%208%200%201%201%2016%200Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3C%2Fsvg%3E");
+  --bn-detail-truck: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%205h13v11H2zM15%209h4l3%204v3h-7%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+  --bn-detail-card: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M2%2010h20%22%2F%3E%3C%2Fsvg%3E");
+  --bn-detail-box: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5ZM3%208l9%205%209-5m-9%205v8%22%2F%3E%3C%2Fsvg%3E");
+  --bn-detail-receipt: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h14v18l-3.5-2-3.5%202-3.5-2L5%2021V3Zm4%205h6m-6%204h6%22%2F%3E%3C%2Fsvg%3E");
+}
+.bn-order-detail > .page-title { display:flex !important; align-items:center; justify-content:flex-start !important; gap:12px; margin-block-end:22px; }
+.bn-order-detail > .page-title h1 { margin:0; margin-inline-end:auto; font-size:clamp(1.9rem,4vw,2.75rem); }
+.bn-order-detail .bn-detail-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.bn-order-detail .bn-detail-tools :is(.print-order-button,.pdf-invoice-button) { margin:0; min-height:42px; border-radius:999px !important; }
+.bn-order-detail .bn-detail-tools .pdf-invoice-button { background:#71384e !important; color:#fff !important; border-color:#71384e !important; }
+.bn-order-detail .bn-detail-tools .pdf-invoice-button:hover { background:#5d293d !important; }
+.bn-order-detail .print-order-button { --bn-detail-mark:var(--bn-detail-print); }
+.bn-order-detail .pdf-invoice-button { --bn-detail-mark:var(--bn-detail-file); }
+.bn-order-detail > .page-body { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-items:start; }
+.bn-order-detail > .page-body > * { min-width:0; }
+.bn-order-detail .order-overview {
+  margin:0 !important; padding:clamp(15px,2.3vw,24px) !important;
+  border:1px solid #eadbd3; border-inline-start:4px solid #74394e;
+  border-radius:16px; background:#f7f0eb !important;
+}
+.bn-order-detail .order-overview .order-number { color:#613244; margin-block-end:7px; }
+.bn-order-detail .order-overview-content { align-items:center; row-gap:8px !important; }
+.bn-order-detail .order-overview-content .order-status { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.bn-order-detail .bn-status-pill {
+  --badge-ink:#514c52; --badge-bg:#f0ecee; --badge-border:#d8d0d4;
+  display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:999px;
+  background:var(--badge-bg); border:1px solid var(--badge-border); color:var(--badge-ink); font-weight:700;
+}
+.bn-order-detail .bn-status-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.bn-order-detail .bn-status-pill.processing { --badge-ink:#264e74; --badge-bg:#edf3f9; --badge-border:#c5d7e9; }
+.bn-order-detail .bn-status-pill.complete { --badge-ink:#18543e; --badge-bg:#e9f3ec; --badge-border:#bfd8c8; }
+.bn-order-detail .bn-status-pill.pending { --badge-ink:#744909; --badge-bg:#fcf1d9; --badge-border:#f0d397; }
+.bn-order-detail .bn-status-pill.cancelled { --badge-ink:#8c233c; --badge-bg:#faebef; --badge-border:#eac2cd; }
+.bn-order-detail .order-details-area { margin:0; gap:14px; }
+.bn-order-detail .order-details-area > div { padding:clamp(14px,2vw,21px); background:#fffdfb; }
+.bn-order-detail .order-details-area .info-list { line-height:1.45; overflow-wrap:anywhere; }
+.bn-order-detail .billing-info .title, .bn-order-detail .shipping-info .title { --bn-detail-mark:var(--bn-detail-pin); }
+.bn-order-detail .payment-method-info .title { --bn-detail-mark:var(--bn-detail-card); }
+.bn-order-detail .shipping-method-info .title { --bn-detail-mark:var(--bn-detail-truck); }
+.bn-order-detail .products > .title { --bn-detail-mark:var(--bn-detail-box); }
+.bn-order-detail .totals > .title { --bn-detail-mark:var(--bn-detail-receipt); }
+.bn-order-detail :is(.order-details-area .title, .products > .title, .totals > .title) {
+  display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:0; border:0;
+  color:#66364a; font-size:1.1rem;
+}
+.bn-order-detail :is(.order-details-area .title, .products > .title, .totals > .title, .bn-detail-tools a):not(.cancel-order-button)::before {
+  content:""; width:17px; height:17px; flex:0 0 17px; background:currentColor;
+  mask:var(--bn-detail-mark) center / contain no-repeat;
+}
+.bn-order-detail > .page-body > .section { margin:0 !important; }
+.bn-order-detail > .page-body > .section.options:not(:has(> *)) { display:none !important; }
+.bn-order-detail > .page-body > :is(.products,.totals) { background:#fffdfb; padding:16px; border:1px solid #e6d8d0; border-radius:16px; }
+.bn-order-detail .products :is(th,td) { padding-inline:10px; }
+.bn-order-detail .products .product-picture img { border-radius:6px; }
+.bn-order-detail .totals.section { max-width:none; width:100%; box-sizing:border-box; gap:8px; }
+.bn-order-detail .totals .cart-total td { padding-block:7px; }
+.bn-order-detail .totals .cart-total tr:last-child td { border-block-start:1px solid #e8d9d1; padding-block-start:10px; }
+.bn-order-detail .totals .cart-total tr:last-child .cart-total-right { color:#67334a; font-size:1.15rem; }
+.bn-order-detail .totals .actions { margin-block-start:8px; }
+.bn-order-detail .totals .actions:empty { display:none; }
+@media (min-width: 1100px) {
+  .bn-order-detail > .page-body { grid-template-columns:minmax(0,1fr) minmax(280px,350px); grid-auto-flow:row dense; }
+  .bn-order-detail > .page-body > :not(.section.products,.section.totals) { grid-column:1/-1; }
+  .bn-order-detail > .page-body > .products { grid-column:1; }
+  .bn-order-detail > .page-body > .totals { grid-column:2; }
+}
+@media (max-width: 640px) {
+  .bn-order-detail > .page-title { flex-direction:column; align-items:flex-start; }
+  .bn-order-detail > .page-body > :is(.products,.totals) { padding:12px; }
+}
