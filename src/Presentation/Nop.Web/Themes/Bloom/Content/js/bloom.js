@@ -255,3 +255,68 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Book Nest: Reading Edit, approved steady-copy hero */
+(() => {
+ const init=()=>{
+  const page=document.querySelector('.home-page .page-body');
+  if(!page||page.querySelector('.bnHome'))return;
+  const sliders=[...new Set([...page.querySelectorAll('.nop-slider,.bxslider-list')].map(x=>x.closest('.bx-wrapper')||x))];
+  if(sliders.length!==1)return;
+  const original=sliders[0],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const root='/Themes/Bloom/Content/images/booknest-reading-edit/';
+  const hero=document.createElement('section');hero.className='bnHome';hero.hidden=true;hero.setAttribute('aria-label','Explore Book Nest');
+  hero.innerHTML='<div class="bnHomeCopy"><p class="bnHomeLabel">Books, bookmarks, mugs &amp; gifts</p><h1>Your Next Chapter<em>Starts Here</em></h1><p class="bnHomeIntro">A quiet place to find something worth reading.</p><div class="bnHomeCtas"><a href="/books">Explore Books <span aria-hidden="true">→</span></a><a href="/book-gifts">Explore Gifts <span aria-hidden="true">→</span></a></div></div><div class="bnHomeMedia"><video muted playsinline loop preload="metadata" aria-hidden="true"></video><button class="bnHomeToggle" type="button"></button></div>';
+  const style=document.createElement('style');style.textContent=".bnHome[hidden],.bnHomeOld[hidden]{display:none!important}.bnHome{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:#f3e9dd;border-radius:22px;overflow:hidden;margin:0 auto 26px;isolation:isolate;direction:ltr;text-align:left}.bnHomeCopy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(23px,4.5vw,66px) clamp(23px,3.7vw,56px);min-width:0}.bnHomeLabel{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;color:#722b43;margin:0 0 13px;text-transform:uppercase}.bnHome h1{font:normal clamp(32px,4.4vw,66px)/1.02 Georgia,serif;letter-spacing:-.047em;color:#30211e;margin:0}.bnHome h1 em{display:block;font-weight:400;color:#722b43}.bnHomeIntro{font:400 15px/1.55 system-ui,sans-serif;color:#665552;margin:17px 0 20px}.bnHomeCtas{display:flex;gap:12px 21px;flex-wrap:wrap;align-items:center}.bnHomeCtas a{display:inline-block;font:650 14px/1.4 system-ui,sans-serif;color:#722b43;padding:9px 1px;text-decoration:none}.bnHomeCtas a:first-child{padding:11px 15px;background:#722b43;color:#fff4e8!important;border-radius:8px}.bnHomeCtas a:hover{text-decoration:underline}.bnHomeMedia{position:relative;display:grid;min-width:0;align-self:stretch;min-height:clamp(286px,29vw,420px);background:#f1e3d7}.bnHomeMedia video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}.bnHomeToggle{position:absolute;bottom:14px;right:14px;padding:0;width:42px;height:42px;display:grid;place-items:center;color:#722b43;background:#fff7ed;border:1px solid #dcc8be;border-radius:16px;font:700 16px/1 system-ui,sans-serif;cursor:pointer}.bnHomeToggle svg{width:16px;height:16px;fill:currentColor}.bnHomeToggle:focus-visible,.bnHomeCtas a:focus-visible{outline:2px solid #722b43;outline-offset:3px}@media(max-width:650px){.bnHome{grid-template-columns:1fr;border-radius:16px}.bnHomeCopy{padding:23px 21px}.bnHome h1{font-size:clamp(30px,8vw,44px)}.bnHomeMedia{min-height:0;aspect-ratio:4/3}.bnHomeMedia video{object-fit:contain}.bnHomeIntro{margin:12px 0 14px}}";document.head.append(style);
+  const video=hero.querySelector('video'),toggle=hero.querySelector('button');
+  video.muted=true;video.defaultMuted=true;video.playsInline=true;video.poster=root+'gift-box-hero.webp';
+  let pausedByUser=false;
+  function show(){hero.hidden=false;original.classList.add('bnHomeOld');original.hidden=true;}
+  function fallback(){video.style.visibility='hidden';toggle.hidden=true;hero.classList.add('bnHomePosterOnly');show();}
+  function toggleState(){
+   toggle.setAttribute('aria-label',video.paused?'Play banner video':'Pause banner video');
+   toggle.innerHTML=video.paused?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h2v12H4zm6 0h2v12h-2z"/></svg>';
+  }
+  const play=()=>video.play().catch(()=>{show();toggleState();});
+  toggle.onclick=()=>{if(video.paused){pausedByUser=false;play();}else{pausedByUser=true;video.pause();}};
+  video.addEventListener('playing',()=>{show();toggleState();});
+  video.addEventListener('loadeddata',()=>{show();toggleState();});
+  video.addEventListener('pause',toggleState);
+  video.addEventListener('error',fallback);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(!reduce.matches&&!pausedByUser)play();});
+  reduce.addEventListener('change',()=>{if(reduce.matches)video.pause();else if(!pausedByUser)play();});
+  original.before(hero);show();toggleState();video.src=root+'gift-box-hero.mp4';
+  if(!reduce.matches)play();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* Book Nest: approved edge-to-edge category artwork */
+(() => {
+ const galleries={
+ 'books':['books','A warm library with bookshelves and a reading table','THE BOOKSHELF'],
+ 'reading-accessories':['accessories','Brass bookmarks and a reading lamp on a desk','BOOKMARKS & READING TOOLS'],
+ 'cozy-time':['cozy','Ceramic mugs and an open book beside a sunny window','CUPS & DRINKWARE'],
+ 'book-gifts':['gifts','Wrapped reading gifts with burgundy ribbons','GIFTS FOR READERS']
+ };
+ const mount=async()=>{
+  const page=document.querySelector('.category-page');
+  if(!page||page.querySelector(':scope > .bnCatEdge'))return;
+  const slug=location.pathname.replace(/\/$/,'').split('/').pop().toLowerCase();
+  const row=Object.hasOwn(galleries,slug)?galleries[slug]:null;
+  if(!row)return;
+  const title=page.querySelector(':scope > .page-title');if(!title)return;
+  const desc=page.querySelector(':scope > .page-body > .category-description');
+  const photo=new Image();photo.className='bnCatPhoto--'+row[0];photo.alt=row[1];photo.width=1152;photo.height=864;photo.decoding='async';photo.fetchPriority='high';photo.loading='eager';
+  const asset='/Themes/Bloom/Content/images/booknest-reading-edit/'+row[0];photo.onerror=()=>{photo.onerror=null;photo.src=asset+'.jpg';};photo.src=asset+'-category.webp';
+  // Mount the title immediately while the picture loads.
+  if(!title.isConnected)return;
+  const style=document.createElement('style');style.textContent=".category-page > .bnCatEdge{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch;margin:0 0 var(--bloom-space-6,28px);background:#f3eae1;border-radius:19px;overflow:hidden;isolation:isolate}.bnCatCopy{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4.8vw,57px);text-align:start}.bnCatCopy>.page-title{background:none!important;padding:0!important;margin:0!important;border-radius:0;justify-content:flex-start;text-align:inherit;overflow:visible}.bnCatCopy>.page-title h1{font-size:var(--bloom-fs-2xl,clamp(28px,4vw,52px));margin:0;color:inherit}.bnCatCopy>.category-description{margin:12px 0 0;padding:0;background:none;color:var(--bloom-text-muted,#655152);text-align:inherit;max-width:55ch}.bnCatCopy>.category-description p:last-child{margin-bottom:0}.bnCatCopy::after{content:'';width:38px;height:1px;background:#a47782;margin-top:18px}.bnCatKicker{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;color:#722b43;margin:0 0 12px}.bnCatMedia{position:relative;background:#ece1d4;min-height:clamp(224px,23vw,330px)}.bnCatMedia img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 55%}.bnCatMedia .bnCatPhoto--accessories{object-position:50% 65%}.bnCatMedia .bnCatPhoto--cozy{object-position:50% 60%}@media(max-width:650px){.category-page>.bnCatEdge{grid-template-columns:1fr;border-radius:16px}.bnCatCopy{padding:22px 20px}.bnCatMedia{min-height:0;aspect-ratio:4/3}.bnCatMedia img{object-fit:contain}}";document.head.append(style);
+  const hero=document.createElement('div');hero.className='bnCatEdge';
+  const copy=document.createElement('div');copy.className='bnCatCopy';
+  const media=document.createElement('div');media.className='bnCatMedia';
+  if(!document.documentElement.lang.toLowerCase().startsWith('ar')){const kicker=document.createElement('p');kicker.className='bnCatKicker';kicker.textContent=row[2];copy.append(kicker);}
+  title.before(hero);copy.append(title);if(desc)copy.append(desc);media.append(photo);hero.append(copy,media);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
