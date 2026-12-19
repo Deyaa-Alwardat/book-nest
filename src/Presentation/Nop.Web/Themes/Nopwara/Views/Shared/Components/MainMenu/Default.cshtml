@@ -1,0 +1,168 @@
+@model MenuModel
+
+@using Nop.Core.Domain.Menus
+
+@*
+    Nopwara main menu (replaces public.menu.js with Alpine).
+    lg+: horizontal bar; dropdowns open on hover, focus or click.
+    < lg: slide-in levels inside the header drawer, built in the browser from this bar (nopwaraBuildMobileMenu).
+
+    Mega menu extras come from the Nopwara mega menu plugin (Widgets.NopwaraMegaMenu), when installed:
+    - HttpContext.Items["nopwara.megamenu"]: badge, icon, "View all" link and layout per item ("i{menuItemId}" / "c{categoryId}")
+    - widget zone "nopwara_megamenu_panel": promo / featured products / content columns inside a dropdown
+    Without the plugin the menu renders the core menu as is.
+*@
+@{
+    var megaMenu = Context.Items["nopwara.megamenu"] as Dictionary<string, Dictionary<string, string>>;
+    //keys: "i{menuItemId}", or "c{categoryId}" for category items core generates (no menu item id)
+    Dictionary<string, string> ExtrasOf(MenuItemModel item)
+    {
+        var key = item.Id > 0 ? $"i{item.Id}" : item.MenuItemType == Nop.Core.Domain.Menus.MenuItemType.Category ? $"c{item.EntityId}" : null;
+        return key != null && megaMenu != null && megaMenu.TryGetValue(key, out var extras) ? extras : null;
+    }
+
+    //dropdown fade/slide (component class in tailwind/app.css)
+    const string panelMotion = "nw-panel-motion";
+}
+@*too many top-level items for one row: compact mode (no bar icons, tighter text), then a second row as a last resort*@
+<ul role="menubar" class="menu @Model.CssClass group/bar flex flex-wrap items-center gap-x-1 max-lg:hidden"
+    x-data="nopwaraMenuFit">
+    @for (var index = 0; index < Model.Items.Count; index++)
+    {
+        var item = Model.Items[index];
+        var extras = ExtrasOf(item);
+        var hasChildren = item.ChildrenItems.Any();
+        var hasColumns = extras?.ContainsKey("columns") == true;
+        var linkData = new ViewDataDictionary(ViewData) { ["Level"] = 0, ["Extras"] = extras };
+
+        @if (!hasChildren && !hasColumns)
+        {
+            <li role="none" class="menu__item @item.CssClass">
+                @await Html.PartialAsync("_NopwaraMenuLink.cshtml", item, linkData)
+            </li>
+            continue;
+        }
+
+        var isGrid = hasChildren && item.Template == MenuItemTemplate.Grid;
+        //full width: grids, links + plugin columns, or when asked for; plugin columns alone open compact under the item
+        var isWide = isGrid || (hasColumns && hasChildren) || extras?.GetValueOrDefault("layout") == "full";
+        var extrasLeft = extras?.GetValueOrDefault("columnOrder") == "left";
+        var viewAllUrl = extras?.GetValueOrDefault("viewAllUrl");
+
+        <li role="none"
+            class="menu__item menu-dropdown @item.CssClass group @(isWide ? "lg:static" : "lg:relative")"
+            x-data="{ open: false }"
+            :data-open="open"
+            x-effect="open && nopwaraLoadPanel($el)"
+            @@mouseenter.once="nopwaraLoadPanel($el)"
+            @@focusin.once="nopwaraLoadPanel($el)"
+            @@click.outside="open = false"
+            @@keydown.escape="open = false">
+            <div class="flex items-center">
+                @await Html.PartialAsync("_NopwaraMenuLink.cshtml", item, linkData)
+                <button type="button"
+                        class="-ml-2 rounded-md p-1 text-slate-500 hover:bg-slate-100"
+                        @@click="open = !open"
+                        :aria-expanded="open"
+                        aria-haspopup="menu">
+                    <span class="sr-only">@item.Title</span>
+                    <svg class="size-4 transition-transform duration-200 group-data-open:rotate-180 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-13ed16" /></svg>
+                </button>
+            </div>
+
+            @if (isWide)
+            {
+                var columns = item.NumberOfItemsPerGridRow > 0 ? item.NumberOfItemsPerGridRow : 4;
+                <div role="menu" aria-label="@item.Title"
+                     class="menu__grid-view @panelMotion absolute inset-x-0 top-full z-30 border-t border-slate-200 bg-white shadow-lg">
+                    <div class="site-container flex gap-8 py-6">
+                        @if (hasChildren || !string.IsNullOrEmpty(viewAllUrl))
+                        {
+                            <div class="@@container min-w-48 flex-1 @(extrasLeft ? "order-last" : null)">
+                                @if (isGrid)
+                                {
+                                    <div class="grid gap-x-6 gap-y-5 grid-cols-[repeat(var(--cols),minmax(0,1fr))]" style="--cols: @(hasColumns ? Math.Min(columns, 3) : columns)">
+                                        @foreach (var menuGroup in item.ChildrenItems)
+                                        {
+                                            <div role="none" class="menu__group space-y-1">
+                                                <a href="@(string.IsNullOrEmpty(menuGroup.Url) ? null : menuGroup.Url)" role="menuitem"
+                                                   class="menu__image-link flex flex-col items-start gap-3 font-semibold text-slate-900 hover:text-primary-600">
+                                                    @if (menuGroup.Picture is not null)
+                                                    {
+                                                        <img data-src="@menuGroup.Picture.ImageUrl" alt="@menuGroup.Picture.AlternateText" title="@menuGroup.Picture.Title" class="menu__image size-24 rounded object-contain">
+                                                    }
+                                                    <span class="menu__group-title">@menuGroup.Title</span>
+                                                </a>
+                                                @if (menuGroup.ChildrenItems.Any())
+                                                {
+                                                    <ul role="menu" class="space-y-1">
+                                                        @foreach (var child in menuGroup.ChildrenItems)
+                                                        {
+                                                            <li role="none">@await Html.PartialAsync("_NopwaraMenuLink.cshtml", child, new ViewDataDictionary(ViewData) { ["Level"] = 2, ["Extras"] = ExtrasOf(child) })</li>
+                                                        }
+                                                    </ul>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                else if (hasChildren)
+                                {
+                                    @*list template in a wide panel: the links flow into as many columns as the space next to the extras allows*@
+                                    <div class="gap-8 @@md:columns-2 @@3xl:columns-3 [&>ul]:break-inside-avoid">
+                                        @await Html.PartialAsync("_NopwaraMenuList.cshtml", item.ChildrenItems, new ViewDataDictionary(ViewData) { ["Level"] = 1, ["MegaMenu"] = megaMenu })
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(viewAllUrl))
+                                {
+                                    @await Html.PartialAsync("_NopwaraMenuViewAll.cshtml", extras)
+                                }
+                            </div>
+                        }
+                        @if (hasColumns)
+                        {
+                            <div class="@(extrasLeft ? "order-first" : null) @(hasChildren ? "shrink-0" : "min-w-0 flex-1")">
+                                @*built when the dropdown first opens (nopwaraLoadPanel), so closed dropdowns add no DOM*@
+                                <template data-nw-lazy>@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "nopwara_megamenu_panel", additionalData = item })</template>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                @*compact dropdowns of items in the right half of the bar open towards the left, so they stay on screen*@
+                <div role="menu" aria-label="@item.Title"
+                     class="menu__list-view @panelMotion absolute @(index >= Model.Items.Count / 2 ? "right-0" : "left-0") top-full z-30 min-w-60 pt-1">
+                    <div class="rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+                        @if (hasChildren)
+                        {
+                            @await Html.PartialAsync("_NopwaraMenuList.cshtml", item.ChildrenItems, new ViewDataDictionary(ViewData) { ["Level"] = 1, ["MegaMenu"] = megaMenu })
+                        }
+                        @if (hasColumns)
+                        {
+                            <div class="p-3">
+                                <template data-nw-lazy>@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "nopwara_megamenu_panel", additionalData = item })</template>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(viewAllUrl))
+                        {
+                            <div class="mt-1 border-t border-slate-100 px-2 pt-2">
+                                @await Html.PartialAsync("_NopwaraMenuViewAll.cshtml", extras)
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </li>
+    }
+</ul>
+@*decided before the first paint (not when Alpine starts), so the header never changes height after load (layout shift)*@
+<script asp-location="None">(function (bar) { if (bar && new Set(Array.prototype.map.call(bar.children, function (li) { return li.offsetTop; })).size > 1) bar.classList.add('menu--compact'); })(document.currentScript.previousElementSibling);</script>
+
+@*mobile menu: built from the bar above the first time the drawer opens (nopwaraBuildMobileMenu in nopwara.js, called from
+  _Header), so the menu is sent once; data-view-all: "View all {0}" for items without the mega menu's own link*@
+<div class="h-full lg:hidden" data-nw-mobile-menu
+     data-icons="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074"
+     data-back="@T("Common.Back")"
+     data-view-all="@(await NopwaraLocalization.GetResourceAsync("Nopwara.Menu.ViewAll", (await NopwaraWorkContext.GetWorkingLanguageAsync()).Id, logIfNotFound: false, defaultValue: "View all {0}"))"></div>

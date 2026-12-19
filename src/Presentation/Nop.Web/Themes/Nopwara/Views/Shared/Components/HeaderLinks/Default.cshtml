@@ -1,0 +1,110 @@
+@model HeaderLinksModel
+@using Nop.Core.Domain.Customers
+@using Nop.Services.Helpers
+@inject IWebHelper webHelper
+
+@*
+    Nopwara header links.
+    Keep the hooks used by nw.cart (Content/js/nopwara-core.js, nw.cart.init below):
+    .header-links .cart-qty, .header-links .wishlist-qty and #flyout-cart.
+*@
+@{
+    const string linkCss = "flex items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900";
+    const string iconCss = "size-6 shrink-0";
+    const string labelCss = "hidden xl:inline";
+}
+
+<div class="header-links">
+    <ul class="flex items-center gap-1">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+        @if (Model.IsAuthenticated)
+        {
+            <li>
+                <a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_INFO)" class="ico-account @linkCss" title="@T("Account.MyAccount")">
+                    <svg class="@iconCss" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-4ea358" /></svg>
+                    <span class="@labelCss">@T("Account.MyAccount")</span>
+                </a>
+            </li>
+            <li class="hidden sm:block">
+                <a href="@Url.RouteUrl(NopRouteNames.Standard.LOGOUT)" class="ico-logout @linkCss" title="@T("Account.Logout")">
+                    <svg class="@iconCss" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-3460a9" /></svg>
+                    <span class="@labelCss">@T("Account.Logout")</span>
+                </a>
+            </li>
+        }
+        else
+        {
+            var returnUrl = Context.Request.Query.TryGetValue("returnUrl", out var url) && !StringValues.IsNullOrEmpty(url)
+                ? url.ToString()
+                : webHelper.GetRawUrl(Context.Request);
+
+            @if (Model.RegistrationType != UserRegistrationType.Disabled)
+            {
+                <li class="hidden sm:block">
+                    <a href="@Url.RouteUrl(NopRouteNames.Standard.REGISTER, new { returnUrl })" class="ico-register @linkCss">@T("Account.Register")</a>
+                </li>
+            }
+            <li>
+                <a href="@Url.RouteUrl(NopRouteNames.General.LOGIN, new { returnUrl })" class="ico-login @linkCss" title="@T("Account.Login")">
+                    <svg class="@iconCss" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-4ea358" /></svg>
+                    <span class="@labelCss">@T("Account.Login")</span>
+                </a>
+            </li>
+        }
+        @if (Model.AllowPrivateMessages)
+        {
+            <li class="hidden sm:block">
+                <a href="@Url.RouteUrl(NopRouteNames.Standard.PRIVATE_MESSAGES, new { tab = "" })" class="ico-inbox @linkCss" title="@T("PrivateMessages.Inbox")">
+                    <svg class="@iconCss" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-5e6e14" /></svg>
+                    <span class="inbox-label @labelCss">@T("PrivateMessages.Inbox")</span>
+                    <span class="inbox-unread text-xs text-slate-500">@Model.UnreadPrivateMessages</span>
+                </a>
+            </li>
+        }
+        @if (Model.WishlistEnabled)
+        {
+            <li class="hidden sm:block">
+                <a href="@Url.RouteUrl(NopRouteNames.General.WISHLIST)" class="ico-wishlist @linkCss" title="@T("Wishlist")">
+                    <svg class="@iconCss" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-49b225" /></svg>
+                    <span class="wishlist-label @labelCss">@T("Wishlist")</span>
+                    <span class="wishlist-qty text-xs text-slate-500">@T("Wishlist.HeaderQuantity", Model.WishlistItems)</span>
+                </a>
+            </li>
+        }
+        @if (Model.ShoppingCartEnabled)
+        {
+            <li id="topcartlink" class="relative"
+                x-data="{ open: false }"
+                @@mouseenter="open = true"
+                @@mouseleave="open = false"
+                @@focusin="open = true"
+                @@focusout="if (!$el.contains($event.relatedTarget)) open = false">
+                <a href="@Url.RouteUrl(NopRouteNames.General.CART)" class="ico-cart @linkCss" title="@T("ShoppingCart")">
+                    <svg class="@iconCss" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-ebf55a" /></svg>
+                    <span class="cart-label @labelCss">@T(NopRouteNames.General.CART)</span>
+                    <span class="cart-qty text-xs text-slate-500">@T("ShoppingCart.HeaderQuantity", Model.ShoppingCartItems)</span>
+                </a>
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </li>
+        }
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+    </ul>
+    @if (Model.AllowPrivateMessages && !string.IsNullOrEmpty(Model.AlertMessage))
+    {
+        //new private message notification
+        <script asp-location="Footer">
+            nw.ready(function () {
+                displayPopupNotification('@Html.Raw(JavaScriptEncoder.Default.Encode(Model.AlertMessage))', 'success', false);
+            });
+        </script>
+    }
+    @if (Model.ShoppingCartEnabled)
+    {
+        @*flyout open/close is handled by Alpine on #topcartlink; nw.cart (Content/js/nopwara-core.js) updates the quantities and flyout HTML*@
+        <script asp-location="Footer">
+            nw.cart.init(@Model.UsePopupNotifications.ToString().ToLowerInvariant(), '.header-links .cart-qty', '.header-links .wishlist-qty', '#flyout-cart', {
+                AjaxCartFailure: "@T("AjaxCart.Failure")"
+            });
+        </script>
+    }
+</div>

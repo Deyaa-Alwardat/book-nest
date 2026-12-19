@@ -1,0 +1,7 @@
+@model IList<ProductOverviewModel>
+@*Nopwara: shown as a carousel (Views/Shared/_NopwaraProductCarousel.cshtml)*@
+@{
+    ViewData["NopwaraCarouselTitle"] = T("Bestsellers").Text;
+    ViewData["NopwaraCarouselClass"] = "bestsellers";
+}
+@await Html.PartialAsync("_NopwaraProductCarousel", Model, ViewData)

@@ -1,0 +1,202 @@
+@model ProductOverviewModel
+
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Tax
+
+@inject CatalogSettings catalogSettings
+@inject IWorkContext workContext
+@inject Nop.Core.Domain.Media.MediaSettings mediaSettings
+@inject Nop.Services.Media.IPictureService pictureService
+
+@*
+    Nopwara product box. Works in grid and list mode: list-mode styles use the in-[.product-list] variant,
+    because core wraps list results in .product-list. Buttons call nw.cart (Content/js/nopwara-core.js).
+*@
+@{
+    //prepare "Add to cart" AJAX link
+    var shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart;
+    var quantity = 1;
+    var addtocartlink = Model.ProductPrice.ForceRedirectionAfterAddingToCart
+        ? Url.RouteUrl(NopRouteNames.Ajax.ADD_PRODUCT_TO_CART_CATALOG, new { productId = Model.Id, shoppingCartTypeId, quantity, forceredirection = Model.ProductPrice.ForceRedirectionAfterAddingToCart })
+        : Url.RouteUrl(NopRouteNames.Ajax.ADD_PRODUCT_TO_CART_CATALOG, new { productId = Model.Id, shoppingCartTypeId, quantity });
+
+    var addtowishlistlink = Url.RouteUrl(NopRouteNames.Ajax.ADD_PRODUCT_TO_CART_CATALOG, new { productId = Model.Id, shoppingCartTypeId = (int)ShoppingCartType.Wishlist, quantity });
+    var addtocomparelink = Url.RouteUrl(NopRouteNames.Ajax.ADD_PRODUCT_TO_COMPARE, new { productId = Model.Id });
+    var productUrl = await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = Model.SeName });
+
+    const string iconButtonCss = "nw-icon-btn";
+
+    //first cards of a grid are above the fold: load them at once (the first two with high priority), the rest lazily
+    var index = ViewData["NopwaraIndex"] as int? ?? int.MaxValue;
+    var thumbSize = mediaSettings.ProductThumbPictureSize;
+
+    //ribbons: the saving against the old price (catalog discounts or "old price"), and products marked as new
+    var oldPrice = Model.ProductPrice.OldPriceValue ?? 0;
+    var price = Model.ProductPrice.PriceValue ?? 0;
+    var savingPercent = oldPrice > 0 && price > 0 && price < oldPrice ? (int)Math.Round((oldPrice - price) / oldPrice * 100) : 0;
+    var newText = Model.MarkAsNew
+        ? await NopwaraLocalization.GetResourceAsync("Nopwara.Ribbon.New", (await NopwaraWorkContext.GetWorkingLanguageAsync()).Id, logIfNotFound: false, defaultValue: "New")
+        : null;
+}
+<article class="product-item nw-card group/card" data-productid="@Model.Id">
+    <div class="picture relative bg-white in-[.product-list]:w-36 in-[.product-list]:shrink-0 sm:in-[.product-list]:w-56">
+        @if (Model.PictureModels.Count > 1)
+        {
+            <div class="swiper aspect-square" id="swiper-@Model.Id" dir="@Html.GetUIDirection(!await Html.ShouldUseRtlThemeAsync())">
+                <div class="swiper-wrapper">
+                    @foreach (var picture in Model.PictureModels)
+                    {
+                        <a class="swiper-slide flex items-center justify-center p-4" href="@productUrl" title="@picture.Title">
+                            <img alt="@picture.AlternateText" src="@picture.ImageUrl" title="@picture.Title" loading="lazy" class="max-h-full max-w-full object-contain" />
+                        </a>
+                    }
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <script asp-location="Footer">
+                new Swiper('#swiper-@(Model.Id)', {
+                    pagination: {
+                        clickable: true,
+                        el: '.swiper-pagination',
+                    },
+                });
+            </script>
+        }
+        else
+        {
+            var picture = Model.PictureModels.FirstOrDefault();
+            //a 240px thumb next to the default one, so small screens and 1x displays download less (cached by core after the first request)
+            string srcset = null;
+            if (!string.IsNullOrEmpty(picture?.ImageUrl) && thumbSize > 300)
+            {
+                var defaultPicture = (await pictureService.GetPicturesByProductIdAsync(Model.Id, 1)).FirstOrDefault();
+                if (defaultPicture != null)
+                {
+                    var (smallUrl, _) = await pictureService.GetPictureUrlAsync(defaultPicture, 240);
+                    if (!string.IsNullOrEmpty(smallUrl) && smallUrl != picture.ImageUrl)
+                        srcset = $"{smallUrl} 240w, {picture.ImageUrl} {thumbSize}w";
+                }
+            }
+            <a href="@productUrl" title="@picture?.Title" class="flex aspect-square items-center justify-center p-4">
+                <img alt="@picture?.AlternateText" src="@picture?.ImageUrl" title="@picture?.Title"
+                     srcset="@srcset" sizes="@(srcset == null ? null : "(min-width: 1280px) 260px, (min-width: 640px) 28vw, 44vw")"
+                     width="@thumbSize" height="@thumbSize" decoding="async"
+                     loading="@(index < 4 ? "eager" : "lazy")" fetchpriority="@(index < 2 ? "high" : null)"
+                     class="h-auto max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover/card:scale-105" />
+            </a>
+        }
+
+        @if (savingPercent > 0 || newText != null)
+        {
+            <div class="product-ribbons pointer-events-none absolute left-2 top-2 z-10 flex flex-col items-start gap-1">
+                @if (savingPercent > 0)
+                {
+                    <span class="nw-ribbon ribbon-sale bg-red-600 text-white">-@savingPercent%</span>
+                }
+                @if (newText != null)
+                {
+                    <span class="nw-ribbon ribbon-new bg-primary-600 text-white">@newText</span>
+                }
+            </div>
+        }
+
+        @*secondary actions float over the picture so "Add to cart" keeps the full card width*@
+        <div class="absolute right-2 top-2 z-10 flex flex-col gap-1.5">
+            @*Nopwara widget zone for extra card actions (e.g. the Nopwara quick view button)*@
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "nopwara_productbox_actions", additionalData = Model })
+            @if (!Model.ProductPrice.DisableWishlistButton)
+            {
+                @await Html.PartialAsync("_MoveToWishlistModal", Model.ProductToWishlist)
+
+                <button type="button" class="add-to-wishlist-button @iconButtonCss" title="@T("ShoppingCart.AddToWishlist")" onclick="nw.cart.catalog('@addtowishlistlink');return false;">
+                    <span class="sr-only">@T("ShoppingCart.AddToWishlist")</span>
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-49b225" /></svg>
+                </button>
+            }
+            @if (!Model.ProductPrice.DisableAddToCompareListButton)
+            {
+                <button type="button" class="add-to-compare-list-button @iconButtonCss" title="@T("ShoppingCart.AddToCompareList")" onclick="nw.cart.compare('@addtocomparelink');return false;">
+                    <span class="sr-only">@T("ShoppingCart.AddToCompareList")</span>
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-07a2ed" /></svg>
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="details nw-card-details">
+        <h2 class="product-title text-sm font-medium leading-snug">
+            <a href="@productUrl" class="line-clamp-2 text-slate-900 hover:text-primary-600">@Model.Name</a>
+        </h2>
+        @if (catalogSettings.ShowSkuOnCatalogPages && !string.IsNullOrEmpty(Model.Sku))
+        {
+            <div class="sku text-xs text-slate-500">@Model.Sku</div>
+        }
+        @if (Model.ReviewOverviewModel.AllowCustomerReviews)
+        {
+            var ratingPercent = 0;
+            if (Model.ReviewOverviewModel.TotalReviews != 0)
+            {
+                ratingPercent = ((Model.ReviewOverviewModel.RatingSum * 100) / Model.ReviewOverviewModel.TotalReviews) / 5;
+            }
+            <div class="product-rating-box flex items-center gap-1.5 text-xs text-slate-500" title="@string.Format(T("Reviews.TotalReviews").Text, Model.ReviewOverviewModel.TotalReviews)">
+                <div class="rating relative inline-block leading-none tracking-wider text-slate-300" aria-hidden="true">
+                    ★★★★★
+                    <div class="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-amber-400" style="width: @(ratingPercent)%">★★★★★</div>
+                </div>
+                <span class="sr-only">@string.Format(T("Reviews.TotalReviews").Text, Model.ReviewOverviewModel.TotalReviews)</span>
+            </div>
+        }
+        @if (catalogSettings.ShowShortDescriptionOnCatalogPages)
+        {
+            <div class="description hidden text-sm text-slate-600 in-[.product-list]:block">
+                @Html.Raw(Model.ShortDescription)
+            </div>
+        }
+
+        <div class="add-info mt-auto space-y-3 pt-2">
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBoxAddinfoBefore, additionalData = Model })
+            <div class="prices flex flex-wrap items-baseline gap-x-2">
+                @if (!string.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+                {
+                    <span class="price old-price text-sm text-slate-400 line-through">@Model.ProductPrice.OldPrice</span>
+                }
+                <span class="price actual-price text-base font-bold text-slate-900">@Model.ProductPrice.Price</span>
+                @if (Model.ProductPrice.DisplayTaxShippingInfo)
+                {
+                    var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+                    //tax info is already included in the price (incl/excl tax). that's why we display only shipping info here
+                    <span class="tax-shipping-info w-full text-xs text-slate-500">
+                        @T(inclTax ? "Products.Price.TaxShipping.InclTax" : "Products.Price.TaxShipping.ExclTax", await NopUrl.RouteTopicUrlAsync("shippinginfo"))
+                    </span>
+                }
+                @if (!string.IsNullOrEmpty(Model.ProductPrice.BasePricePAngV))
+                {
+                    <div class="base-price-pangv w-full text-xs text-slate-500">@Model.ProductPrice.BasePricePAngV</div>
+                }
+            </div>
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBoxAddinfoMiddle, additionalData = Model })
+            <div class="buttons flex items-center gap-2">
+                @if (!Model.ProductPrice.DisableBuyButton)
+                {
+                    var addToCartText = T("ShoppingCart.AddToCart").Text;
+                    if (Model.ProductPrice.IsRental)
+                    {
+                        addToCartText = T("ShoppingCart.Rent").Text;
+                    }
+                    if (Model.ProductPrice.AvailableForPreOrder)
+                    {
+                        addToCartText = T("ShoppingCart.PreOrder").Text;
+                    }
+                    <button type="button" class="product-box-add-to-cart-button btn btn-primary w-full px-3 in-[.product-list]:w-auto" onclick="nw.cart.catalog('@addtocartlink');return false;">
+                        <svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><use href="@(Url.Content("~/Themes/Nopwara/Content/icons.svg"))?v=c9d60074#i-d17041" /></svg>
+                        <span class="truncate">@addToCartText</span>
+                    </button>
+                }
+            </div>
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductBoxAddinfoAfter, additionalData = Model })
+        </div>
+    </div>
+</article>
