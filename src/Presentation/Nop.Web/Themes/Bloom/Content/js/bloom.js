@@ -35,7 +35,7 @@
     if (!drawer || !button) return;
     var backdrop = $('.bloom-drawer-backdrop'), closeBtn = $('.bloom-drawer__close', drawer);
     var extra = $('.bloom-drawer__extra', drawer);
-    var selectors = $('.bloom-topbar .header-selectors-wrapper');
+    var selectors = $('.bn-utility-menu > .header-selectors-wrapper');
     var selectorsHome = selectors ? selectors.parentNode : null;
     var lastFocus = null;
 
@@ -260,7 +260,7 @@
 (() => {
  const init=()=>{
   const page=document.querySelector('.home-page .page-body');
-  if(!page||page.querySelector('.bnHome'))return;
+  if(!page||page.querySelector('.bnHome,.bn-editorial'))return;
   const sliders=[...new Set([...page.querySelectorAll('.nop-slider,.bxslider-list')].map(x=>x.closest('.bx-wrapper')||x))];
   if(sliders.length!==1)return;
   const original=sliders[0],reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -393,3 +393,48 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrangePayPalReview, { once: true });
   else arrangePayPalReview();
 }());
+
+
+/* Home-only media controls: use the existing chat widget and defer the gift film. */
+(() => {
+  function init() {
+    const hero = document.querySelector('.home-page .bn-editorial');
+    if (!hero) return;
+
+    const video = document.querySelector('.home-page #bn-gift-film');
+    const toggle = document.querySelector('.home-page .bn-gift-edit__toggle');
+    if (!video || !toggle) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    let userPaused = false;
+    let manual = false;
+    const sync = () => { toggle.textContent = video.paused ? 'Play video' : 'Pause video'; };
+    const play = () => video.play().catch(sync);
+    video.defaultMuted = true;
+    video.muted = true;
+    video.controls = false;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      userPaused = !video.paused;
+      manual = !userPaused;
+      if (userPaused) video.pause(); else play();
+    });
+    ['play', 'pause', 'ended'].forEach(event => video.addEventListener(event, sync));
+    const refresh = () => {
+      if (!inView || document.hidden || userPaused || (reduce.matches && !manual)) video.pause();
+      else play();
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (!inView) manual = false;
+        refresh();
+      }, { threshold: .23 }).observe(video);
+    }
+    document.addEventListener('visibilitychange', refresh);
+    reduce.addEventListener('change', () => { manual = false; refresh(); });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once:true });
+  else init();
+})();

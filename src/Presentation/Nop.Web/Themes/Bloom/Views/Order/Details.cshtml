@@ -71,6 +71,11 @@
             </ul>
             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageOverview, additionalData = Model })
         </div>
+        @if (!Model.PrintMode && Model.PaymentStatus == Nop.Core.Domain.Payments.PaymentStatus.Paid
+            && Model.OrderStatus != Nop.Core.Domain.Orders.OrderStatus.Cancelled)
+        {
+            @await Html.PartialAsync("~/Themes/Bloom/Views/Shared/_PaidOrderFeedback.cshtml", Model.Id)
+        }
         <div class="order-details-area">
             <div class="billing-info-wrap">
                 <div class="billing-info">

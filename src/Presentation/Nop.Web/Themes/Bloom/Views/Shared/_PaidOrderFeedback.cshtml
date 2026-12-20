@@ -1,0 +1,13 @@
+@model int
+@inject Nop.Core.IWorkContext FeedbackOrderContext
+@{
+    var rtl = (await FeedbackOrderContext.GetWorkingLanguageAsync()).Rtl;
+    var feedbackUrl = Url.RouteUrl(NopRouteNames.General.HOMEPAGE) + "?feedbackOrderId=" + Model + "#store-feedback";
+}
+<aside class="bn-paid-feedback" aria-label="@(rtl ? "تقييم تجربة الشراء" : "Feedback on your checkout")">
+    <div class="bn-paid-feedback__copy">
+        <strong>@(rtl ? "كيف كانت تجربة الشراء؟" : "How was checkout?")</strong>
+        <p>@(rtl ? "أخبرينا كيف نقدر نحسّن تجربة التسوق. تقييمك خاص." : "Tell us what worked or what we could improve. Your feedback is private.")</p>
+    </div>
+    <a href="@feedbackUrl">@(rtl ? "قيّم تجربتك" : "Rate your experience") <span aria-hidden="true">@(rtl ? "←" : "→")</span></a>
+</aside>

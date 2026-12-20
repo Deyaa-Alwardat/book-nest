@@ -1,4 +1,4 @@
-﻿@using Nop.Core
+@using Nop.Core
 @using Nop.Services.Localization
 @using Nop.Services.Themes
 
@@ -21,7 +21,6 @@
 @{ await Html.RenderPartialAsync("_Notifications"); }
 @{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
 <div class="master-wrapper-page">
-    @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
     <div class="bloom-header-wrap">
         @{ await Html.RenderPartialAsync("_Header"); }
         @*Bloom: the navigation bar on desktop is the off-canvas drawer on mobile (one menu in the page)*@

@@ -1,4 +1,4 @@
-﻿@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Catalog
 @using Nop.Services.Themes
 
 @inject CatalogSettings catalogSettings
@@ -11,6 +11,7 @@
     //add main CSS file
     //Bloom: one stylesheet for LTR and RTL (CSS logical properties); the layout sets dir="rtl"
     NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/styles.css");
+    NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/utility-menu.css", excludeFromBundle: true);
 
     //add swiper css file
     if (catalogSettings.DisplayAllPicturesOnCatalogPages)

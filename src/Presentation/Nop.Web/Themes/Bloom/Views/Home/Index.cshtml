@@ -3,6 +3,7 @@
 @inject ILocalizationService localizationService
 @inject IStoreContext storeContext
 @inject IWorkContext workContext
+@inject Nop.Services.Orders.IOrderService feedbackOrders
 
 @{
     Layout = "_ColumnsOne";
@@ -32,8 +33,24 @@
 <div class="page home-page">
     <div class="page-body">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
-        @*Bloom: hero slider zone (FoxNetSoft SliderManager or any slider widget)*@
-        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_hero" })
+        @* The editorial feature replaces the original homepage slider in this theme. *@
+        <section class="bn-editorial" aria-labelledby="bn-editorial-title">
+            <figure class="bn-editorial__photo" aria-hidden="true">
+                <img src="@Url.Content("~/Themes/Bloom/Content/images/booknest-reading-edit/books-category.webp")" alt="" fetchpriority="high" />
+                <span class="bn-editorial__light"></span>
+            </figure>
+            <div class="bn-editorial__copy">
+                <p class="bn-editorial__eyebrow bn-editorial__reveal" style="--bn-delay:90ms">Book Nest &bull; Books &amp; reading essentials</p>
+                <h1 id="bn-editorial-title"><span class="bn-editorial__line"><span class="bn-editorial__rise">Find your next</span></span> <em class="bn-editorial__line"><span class="bn-editorial__rise" style="--bn-delay:430ms">quiet escape.</span></em></h1>
+                <span class="bn-editorial__rule" aria-hidden="true"></span>
+                <p class="bn-editorial__intro bn-editorial__reveal" style="--bn-delay:690ms">Find your next read, bookmarks and cozy essentials, or a gift for someone who loves books.</p>
+                <div class="bn-editorial__actions bn-editorial__reveal" style="--bn-delay:870ms">
+                    <a class="bn-editorial__button bn-editorial__button--primary" href="@Url.Content("~/books")">Explore books <span aria-hidden="true">&#8599;</span></a>
+                    <a class="bn-editorial__button" href="@Url.Content("~/book-gifts")">Shop gifts <span aria-hidden="true">&#8594;</span></a>
+                </div>
+                <a class="bn-editorial__browse bn-editorial__reveal" style="--bn-delay:580ms" href="#shop-by-category">Browse all categories <span aria-hidden="true">&#8595;</span></a>
+            </div>
+        </section>
         @*Bloom: the "HomepageText" topic is the intro (hidden by CSS when the topic is empty or unpublished); the arch shows
           the plugin's hero picture (zone bloom_home_intro_media) or, when empty, the theme's line drawing*@
         <div class="bloom-intro">
@@ -48,15 +65,30 @@
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_usp" })
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
         @*Bloom: a heading for the home categories (the default view has none); hidden by CSS when there are no categories*@
-        <div class="bloom-home-categories">
-            <h2 class="bloom-section-title">@bloomCategoriesTitle</h2>
+        <section id="shop-by-category" class="bloom-home-categories" aria-labelledby="bn-category-title">
+            <h2 class="bloom-section-title" id="bn-category-title">@bloomCategoriesTitle</h2>
+            <p class="bn-home-section-note">@((await workContext.GetWorkingLanguageAsync()).Rtl ? "اختر ما يناسب قراءتك أو ابحث عن هدية لمحبي الكتب." : "From your next book to a gift for someone who loves to read.")</p>
             @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
-        </div>
+        </section>
         @await Component.InvokeAsync(typeof(FilterLevelValueSearchViewComponent))
         @*Bloom: "Your routine in 3 steps" (companion plugin)*@
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_routine" })
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
         @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        <section class="bn-gift-edit" aria-labelledby="bn-gift-title">
+            <div class="bn-gift-edit__media">
+                <video id="bn-gift-film" muted playsinline loop preload="none" controls poster="@Url.Content("~/Themes/Bloom/Content/images/booknest-reading-edit/gift-box-hero.webp")" aria-label="A Book Nest reading gift box being packed">
+                    <source src="@Url.Content("~/Themes/Bloom/Content/images/booknest-reading-edit/gift-box-hero.mp4")" type="video/mp4" />
+                </video>
+                <button class="bn-gift-edit__toggle" type="button" aria-controls="bn-gift-film" hidden>Play video</button>
+            </div>
+            <div class="bn-gift-edit__copy">
+                <p class="bn-editorial__eyebrow">The gift edit</p>
+                <h2 id="bn-gift-title">A little something <em>for their next chapter.</em></h2>
+                <p>Books, bookmarks and cozy extras for someone who loves to read.</p>
+                <a class="bn-editorial__button bn-editorial__button--primary" href="@Url.Content("~/book-gifts")">Explore gifts <span aria-hidden="true">&#8599;</span></a>
+            </div>
+        </section>
         @*Bloom: bundle promo and promo tiles (companion plugin)*@
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_bundle" })
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_promo" })
@@ -65,6 +97,16 @@
         @*Bloom: brands strip (companion plugin) and a reserved zone for a skin quiz / routine finder plugin*@
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_brands" })
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_home_finder" })
+        @if (int.TryParse(Context.Request.Query["feedbackOrderId"], out var feedbackOrderId) && feedbackOrderId > 0)
+        {
+            var feedbackOrder = await feedbackOrders.GetOrderByIdAsync(feedbackOrderId);
+            var feedbackCustomer = await workContext.GetCurrentCustomerAsync();
+            var feedbackStore = await storeContext.GetCurrentStoreAsync();
+            if (Nop.Web.Controllers.StoreFeedbackController.CanRateOrder(feedbackOrder, feedbackCustomer.Id, feedbackStore.Id))
+            {
+                @await Html.PartialAsync("_StoreFeedback", feedbackOrder.Id)
+            }
+        }
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
     </div>
 </div>

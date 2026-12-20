@@ -1,6 +1,16 @@
 @model CheckoutCompletedModel
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Payments
+@inject Nop.Services.Orders.IOrderService FeedbackOrderService
+@inject Nop.Core.IWorkContext FeedbackCheckoutContext
 @{
     Layout = "_ColumnsOne";
+    var feedbackOrder = await FeedbackOrderService.GetOrderByIdAsync(Model.OrderId);
+    var feedbackCustomer = await FeedbackCheckoutContext.GetCurrentCustomerAsync();
+    var canRatePaidCheckout = feedbackOrder is not null && !feedbackOrder.Deleted
+        && feedbackOrder.CustomerId == feedbackCustomer.Id
+        && feedbackOrder.PaymentStatus == PaymentStatus.Paid
+        && feedbackOrder.OrderStatus != OrderStatus.Cancelled;
     NopHtml.AddTitleParts(T("PageTitle.Checkout").Text);
     NopHtml.AppendPageCssClassParts("html-checkout-page");
     NopHtml.AppendPageCssClassParts("html-order-completed-page");
@@ -25,6 +35,10 @@
             <a class="button-1 bn-receipt-primary" href="@Url.RouteUrl(NopRouteNames.Standard.ORDER_DETAILS, new { orderID = Model.OrderId })">@T("PageTitle.OrderDetails")</a>
             <a class="button-2 bn-receipt-secondary" href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">@T("ShoppingCart.ContinueShopping")</a>
         </div>
+        @if (canRatePaidCheckout)
+        {
+            @await Html.PartialAsync("~/Themes/Bloom/Views/Shared/_PaidOrderFeedback.cshtml", Model.OrderId)
+        }
     </section>
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutCompletedBottom, additionalData = Model })
 </div>

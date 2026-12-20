@@ -1,37 +1,34 @@
 @model IList<CategoryModel>
-
 @using Nop.Core.Domain.Catalog
-
+@inject Nop.Core.IWorkContext ShelfContext
 @if (Model.Count > 0)
 {
-    <section class="category-grid home-page-category-grid">
+    var rtl = (await ShelfContext.GetWorkingLanguageAsync()).Rtl;
+    <div class="category-grid home-page-category-grid">
         <div class="item-grid">
             @foreach (var item in Model)
             {
-                var cardArtwork = item.SeName?.ToLowerInvariant() switch
+                var (art, caption) = item.SeName?.ToLowerInvariant() switch
                 {
-                    "books" => "books-category.webp",
-                    "reading-accessories" => "accessories-category.webp",
-                    "cozy-time" => "cozy-category.webp",
-                    "book-gifts" => "gifts-category.webp",
-                    _ => null
+                    "books" => ("books-category.webp", rtl ? "روايات وكتب غير روائية" : "Fiction and nonfiction"),
+                    "reading-accessories" => ("accessories-category.webp", rtl ? "فواصل وإكسسوارات قراءة" : "Bookmarks and reading extras"),
+                    "cozy-time" => ("cozy-category.webp", rtl ? "أكواب وإضاءة للقراءة" : "Mugs and reading lights"),
+                    "book-gifts" => ("gifts-category.webp", rtl ? "هدايا جاهزة لمحبي الكتب" : "Ready-to-give sets"),
+                    _ => ((string)null, (string)null)
                 };
-                var imageUrl = cardArtwork is null
-                    ? item.PictureModel.ImageUrl
-                    : Url.Content("~/Themes/Bloom/Content/images/booknest-reading-edit/" + cardArtwork);
+                var src = art is null ? item.PictureModel.ImageUrl : Url.Content("~/Themes/Bloom/Content/images/booknest-reading-edit/" + art);
+                var href = await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = item.SeName });
                 <article class="item-box">
-                    <h2 class="title">
-                        <a href="@(await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = item.SeName }))" title="@item.PictureModel.Title">
-                            @item.Name
-                        </a>
-                    </h2>
-                    <div class="picture">
-                        <a href="@(await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = item.SeName }))" title="@item.PictureModel.Title">
-                            <img alt="@item.PictureModel.AlternateText" src="@imageUrl" decoding="async" title="@item.PictureModel.Title" />
-                        </a>
-                    </div>
+                    <a class="bn-category-link" href="@href">
+                        <div class="picture"><img alt="" src="@src" loading="lazy" decoding="async" /></div>
+                        <div class="bn-category-label">
+                            <h3 class="title">@item.Name</h3>
+                            @if (caption is not null) { <small>@caption</small> }
+                            <span class="bn-category-arrow" aria-hidden="true">@(rtl ? "←" : "→")</span>
+                        </div>
+                    </a>
                 </article>
             }
         </div>
-    </section>
+    </div>
 }

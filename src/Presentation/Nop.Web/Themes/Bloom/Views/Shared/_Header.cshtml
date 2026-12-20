@@ -10,12 +10,6 @@
             <div class="bloom-topbar__note">
                 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "bloom_header_topbar" })
             </div>
-            <div class="header-selectors-wrapper">
-                @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
-                @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
-                @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
-                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
-            </div>
         </div>
     </div>
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
@@ -28,7 +22,9 @@
                 <span class="bloom-sr">@T("Menu")</span>
             </button>
             <div class="header-logo">
-                @await Component.InvokeAsync(typeof(LogoViewComponent))
+                <a href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">
+                    <img alt="Book Nest" src="@Url.Content("~/Themes/Bloom/Content/images/book-nest-warm-lockup.svg")">
+                </a>
             </div>
             <div role="search" class="search-box store-search-box">
                 @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
@@ -36,6 +32,16 @@
             <div class="header-links-wrapper">
                 @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
                 @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+                <details class="bn-utility-menu">
+                    <summary>@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "إعدادات المتجر" : "Store settings")</summary>
+                    <div class="header-selectors-wrapper">
+                        @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+                        @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+                        @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+                        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+                        @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
+                    </div>
+                </details>
             </div>
         </div>
     </div>

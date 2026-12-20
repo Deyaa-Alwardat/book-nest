@@ -1,0 +1,64 @@
+@model int
+@inject Nop.Core.IWorkContext FeedbackWorkContext
+@{
+    var feedbackArabic = (await FeedbackWorkContext.GetWorkingLanguageAsync()).Rtl;
+    var feedbackStatus = TempData[$"BookNestPaidFeedback:{Model}"] as string;
+    var ratingWords = feedbackArabic
+        ? new[] { "سيئة", "ضعيفة", "مقبولة", "جيدة", "ممتازة" }
+        : new[] { "Poor", "Fair", "Okay", "Good", "Excellent" };
+    var feedbackMessage = feedbackStatus switch
+    {
+        "sent" => feedbackArabic ? "شكراً! وصلنا تقييمك." : "Thank you! Your feedback was received.",
+        "invalid" => feedbackArabic ? "اختر تقييماً من نجمة إلى خمس نجوم، واكتب تعليقاً لا يتجاوز 500 حرف." : "Choose 1 to 5 stars and keep your comment under 500 characters.",
+        "duplicate" => feedbackArabic ? "استلمنا تقييمك لهذا الطلب من قبل. شكراً!" : "We already received feedback for this order. Thank you!",
+        "wait" => feedbackArabic ? "يرجى المحاولة بعد دقيقة." : "Please wait a minute and try again.",
+        "unavailable" => feedbackArabic ? "التقييم غير متاح الآن." : "Feedback is unavailable right now.",
+        _ => null
+    };
+}
+<section id="store-feedback" class="bn-feedback" aria-labelledby="bn-feedback-title">
+    <div class="bn-feedback__intro">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8c-3.4-3-7-3.4-12-2v17c5-1.4 8.6-1 12 2 3.4-3 7-3.4 12-2V6c-5-1.4-8.6-1-12 2Zm0 0v17M8 10c2 0 3.4.4 5 1.5M8 14c2 0 3.4.4 5 1.5m6-4c1.6-1 3-1.5 5-1.5m-5 5.5c1.6-1 3-1.5 5-1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="bn-editorial__eyebrow">@(feedbackArabic ? "تجربتك معنا" : "Store feedback")</p>
+        <h2 id="bn-feedback-title">@(feedbackArabic ? "كيف كانت تجربتك في Book Nest؟" : "How was checkout at Book Nest?")</h2>
+        <p>@(feedbackArabic ? "قيّم تجربة التصفح، وأخبرنا بما يمكننا تحسينه." : "Rate your checkout experience and tell us what would make your next order easier.")</p>
+    </div>
+    <div class="bn-feedback__panel">
+        @if (feedbackMessage is not null)
+        {
+            <p class="bn-feedback__status" role="@(feedbackStatus == "sent" ? "status" : "alert")">@feedbackMessage</p>
+        }
+        @if (feedbackStatus != "sent" && feedbackStatus != "duplicate")
+        {
+            <form method="post" action="@Url.Content("~/store-feedback")" class="bn-feedback__form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="orderId" value="@Model" />
+                <fieldset>
+                    <legend>@(feedbackArabic ? "تقييمك" : "Your rating") <span aria-hidden="true">*</span></legend>
+                    <div class="bn-feedback__stars">
+                        @for (var score = 1; score <= 5; score++)
+                        {
+                            var unitLabel = feedbackArabic ? $"{score} من 5: {ratingWords[score - 1]}" : $"{score} out of 5: {ratingWords[score - 1]}";
+                            <label>
+                                <input type="radio" name="rating" value="@score" aria-label="@unitLabel" required />
+                                <span aria-hidden="true">★</span>
+                            </label>
+                        }
+                    </div>
+                    <div class="bn-feedback__scale" aria-hidden="true"><span>@ratingWords[0]</span><span>@ratingWords[4]</span></div>
+                </fieldset>
+                <label class="bn-feedback__comment" for="bn-feedback-comment">@(feedbackArabic ? "كيف يمكننا التحسين؟" : "What could we improve?") <small>@(feedbackArabic ? "اختياري" : "Optional")</small></label>
+                <textarea id="bn-feedback-comment" name="comment" maxlength="500" rows="3" placeholder="@(feedbackArabic ? "مثلاً: سهولة إيجاد كتاب أو هدية" : "For example: finding a book or choosing a gift")"></textarea>
+                <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+                <div class="bn-feedback__actions">
+                    <button type="submit" class="bn-editorial__button bn-editorial__button--primary">@(feedbackArabic ? "إرسال التقييم" : "Send feedback") <span aria-hidden="true">↗</span></button>
+                    <small>@(feedbackArabic ? "يُرسل للإدارة فقط. لا تكتب معلومات شخصية." : "Only the store team sees this. Please don’t include personal details.")</small>
+                </div>
+            </form>
+        }
+        else
+        {
+            <a class="bn-feedback__back" href="#shop-by-category">@(feedbackArabic ? "متابعة التسوق" : "Keep exploring") <span aria-hidden="true">↗</span></a>
+        }
+    </div>
+</section>
