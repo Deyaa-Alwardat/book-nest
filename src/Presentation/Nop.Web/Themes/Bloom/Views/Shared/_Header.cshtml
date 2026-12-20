@@ -1,4 +1,4 @@
-﻿<header class="header">
+<header class="header">
     <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
     @*Bloom row 1: thin blush announcement bar - contact link, announcement zone (centred), selectors*@
@@ -19,7 +19,7 @@
         </div>
     </div>
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
-    @*Bloom row 2: search - centred logo - account / wishlist / cart. It keeps the class header-upper:
+    @*Bloom row 2: logo - search - account / wishlist / cart. It keeps the class header-upper:
       the flyout cart script of HeaderLinks binds to '.header-upper' for #topcartlink and #flyout-cart*@
     <div class="header-upper header-lower bloom-mainbar">
         <div class="bloom-container bloom-mainbar__inner">
@@ -27,11 +27,11 @@
                 <span class="bloom-icon bloom-icon--menu" aria-hidden="true"></span>
                 <span class="bloom-sr">@T("Menu")</span>
             </button>
-            <div role="search" class="search-box store-search-box">
-                @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
-            </div>
             <div class="header-logo">
                 @await Component.InvokeAsync(typeof(LogoViewComponent))
+            </div>
+            <div role="search" class="search-box store-search-box">
+                @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
             </div>
             <div class="header-links-wrapper">
                 @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))

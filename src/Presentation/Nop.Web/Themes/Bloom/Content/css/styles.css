@@ -3269,6 +3269,56 @@ html:root {
 .bnHomePosterOnly .bnHomeMedia { background: #f1e3d7 url('../images/booknest-reading-edit/gift-box-hero.webp') center / cover no-repeat; }
 .bnHomePosterOnly .bnHomeToggle[hidden] { display: none !important; }
 
+/* Book Nest hero polish: intentionally scoped to the hero only */
+.home-page .bnHome {
+  max-width: 100%;
+  margin: 0 auto 26px;
+  border: 1px solid rgba(198, 162, 107, .18);
+  border-radius: 28px;
+  box-shadow: 0 24px 55px -34px rgba(92, 54, 62, .42);
+}
+.home-page .bnHomeCopy { padding: clamp(30px, 4.5vw, 66px) clamp(28px, 4.2vw, 64px); }
+.home-page .bnHomeLabel { margin-bottom: 17px; letter-spacing: .12em; }
+.home-page .bnHome h1 { line-height: .98; letter-spacing: -.05em; }
+.home-page .bnHomeIntro { max-width: 35ch; margin: 22px 0 25px; line-height: 1.6; }
+.home-page .bnHomeCtas { gap: 12px 20px; }
+.home-page .bnHomeCtas a { min-height: 48px; border-radius: 999px; transition: transform .2s var(--bloom-ease), background-color .2s var(--bloom-ease), box-shadow .2s var(--bloom-ease); }
+.home-page .bnHomeCtas a:first-child { padding: 0 18px; box-shadow: 0 10px 20px -14px rgba(114, 43, 67, .8); }
+.home-page .bnHomeCtas a:first-child:hover { box-shadow: 0 14px 24px -14px rgba(114, 43, 67, .9); transform: translateY(-2px); }
+.home-page .bnHomeCtas a:not(:first-child) { padding: 0 2px; }
+.home-page .bnHomeCtas a:not(:first-child):hover { transform: translateX(3px); }
+.home-page .bnHomeMedia { background: #f1e3d7; }
+.home-page .bnHomeMedia video { object-position: center; }
+.home-page .bnHomeToggle { border-radius: 50%; box-shadow: 0 8px 20px -12px rgba(48, 33, 30, .55); }
+@media (max-width: 650px) {
+  .home-page .bnHome { border-radius: 18px; }
+  .home-page .bnHomeCopy { padding: 28px 23px 26px; }
+  .home-page .bnHome h1 { line-height: .98; }
+  .home-page .bnHomeCtas a { min-height: 46px; }
+}
+
+/* The homepage hero spans the page without changing the content gutters. */
+.master-wrapper-page:has(.home-page .bnHome) {
+  container-type: inline-size;
+}
+.home-page .page-body > .bnHome {
+  width: 100cqi;
+  max-width: none !important;
+  align-self: center;
+  margin-inline: 0;
+  border-radius: 0 !important;
+}
+
+/* Let the homepage hero meet the header without moving any other page. */
+.master-wrapper-content:has(.home-page .page-body > .bnHome:not([hidden])) {
+  padding-top: 0;
+}
+@media (min-width: 651px) {
+  .home-page .page-body > .bnHome {
+    min-height: clamp(500px, 39vw, 550px) !important;
+  }
+}
+
 /* Book Nest storefront polish: same Bloom palette, quieter catalog-to-cart hierarchy */
 .home-page .page-body { gap: clamp(34px, 5vw, 72px); }
 .home-page .bloom-home-categories .bloom-section-title,
@@ -3502,6 +3552,119 @@ html.bloom-container-full .admin-header-links { width: 100%; }
   .admin-header-links { justify-content: flex-end; min-height: 30px; gap: 0 12px; }
   .admin-header-links > :is(.administration,.manage-page) { min-height: 29px; }
   .admin-header-links > .impersonate { margin-inline-end: auto; }
+}
+
+/* Book Nest header: brand on the left, search next to the account tools. */
+.bloom-header-wrap .bloom-mainbar__inner {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "logo menu links" "search search search";
+}
+.bloom-header-wrap .bloom-mainbar__inner .header-logo {
+  justify-self: start !important;
+  text-align: start;
+}
+.bloom-header-wrap .bloom-menu-button { margin-inline-start: 0; }
+
+@media (min-width: 1024px) {
+  :root { --bloom-nav-h: 0px; }
+  .bloom-header-wrap .bloom-mainbar__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px) auto !important;
+    grid-template-areas: "logo search links";
+  }
+  .bloom-header-wrap .bloom-mainbar .search-box {
+    width: 100% !important;
+    justify-self: end !important;
+  }
+  .bloom-header-wrap > .bloom-drawer { display: none; }
+  .bloom-header-wrap .header > .bloom-topbar:not(:has(.bloom-topbar__note > *)) {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 34px;
+    background: var(--bloom-band);
+  }
+}
+
+/* One warm cream tone across the Book Nest header. */
+.master-wrapper-page > .admin-header-links,
+.bloom-header-wrap .header,
+.bloom-header-wrap .header > .bloom-topbar,
+.bloom-header-wrap .header > .bloom-mainbar {
+  background: #fff9f1 !important;
+}
+.master-wrapper-page > .admin-header-links,
+.bloom-header-wrap .header > .bloom-topbar {
+  box-shadow: none !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Book Nest header finishing: compact utilities, one aligned search-and-actions row. */
+.bloom-header-wrap .bloom-mainbar #small-search-box-form {
+  height: 42px !important;
+  border: 1px solid #d9c6bb !important;
+  border-radius: 999px !important;
+  padding-inline: 5px 12px;
+  background: transparent !important;
+}
+.bloom-header-wrap .bloom-mainbar #small-search-box-form:focus-within {
+  border-color: var(--bloom-primary) !important;
+}
+.bloom-header-wrap .bloom-mainbar .header-links > ul {
+  gap: 4px !important;
+}
+@media (min-width: 1024px) {
+  .bloom-header-wrap .bloom-mainbar__inner {
+    min-height: 68px !important;
+    column-gap: 18px !important;
+  }
+  .bloom-header-wrap .bloom-topbar__inner {
+    max-width: 1320px;
+    padding-inline: 24px;
+  }
+  .master-wrapper-page > .admin-header-links {
+    max-width: 1320px;
+    padding-inline: 24px;
+    margin-inline: auto;
+    inset-inline-end: max(24px, calc((100% - 1320px) / 2 + 24px)) !important;
+  }
+}
+
+/* Book Nest top utilities edge alignment. */
+@media (min-width: 1024px) {
+  html:not([dir="rtl"]) .bloom-topbar__inner > .header-selectors-wrapper,
+  html:not([dir="rtl"]) .master-wrapper-page > .admin-header-links {
+    translate: clamp(8px, calc((100vw - 1320px) / 5), 48px) 0;
+  }
+}
+
+/* Header search: keep validation next to the field, not in a browser dialog. */
+.bloom-header-wrap #small-search-box-form:has(.bn-search-message:not([hidden])) {
+  border-color: var(--bloom-primary) !important;
+}
+.bloom-header-wrap .bn-search-message {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d9c6bb;
+  border-radius: 12px;
+  background: #fff9f1;
+  color: var(--bloom-primary);
+  box-shadow: 0 10px 24px #38282020;
+  font: 500 .875rem/1.35 var(--bloom-font);
+}
+.bloom-header-wrap .bn-search-message::before {
+  content: "!";
+  flex: 0 0 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 700;
 }
 
 /* Book Nest subcategories: full-bleed photos, names below */
