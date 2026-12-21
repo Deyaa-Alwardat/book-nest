@@ -105,3 +105,39 @@
     display: none !important;
   }
 }
+/* Voucher price preview: checkout remains the source of the final total. */
+.prices:has(> .booknest-coupon-offer) > .old-price,
+.booknest-detail-pricing:has(> .booknest-coupon-offer) .old-product-price,
+.booknest-detail-pricing:has(> .booknest-coupon-offer) .non-discounted-price {
+    display: none;
+}
+.prices:has(> .booknest-coupon-offer) > .actual-price,
+.booknest-detail-pricing:has(> .booknest-coupon-offer) .product-price > span[class^="price-value-"] {
+    text-decoration: line-through;
+    color: #695957;
+    font-weight: 500;
+}
+.booknest-detail-pricing:has(> .booknest-coupon-offer) .prices {
+    display: inline-block;
+    margin-block-end: 0;
+}
+.booknest-coupon-offer {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    column-gap: 0.4rem;
+    max-width: 100%;
+    margin-inline-start: 0.35rem;
+    color: #70364a;
+    line-height: 1.4;
+}
+.booknest-coupon-price { font-weight: 750; }
+.booknest-coupon-code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+    background: #f5e9ec;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}

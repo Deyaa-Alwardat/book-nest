@@ -1,0 +1,29 @@
+@model decimal?
+@using Nop.Services.Catalog
+@inject IPriceFormatter priceFormatter
+@using Nop.Core.Domain.Discounts
+@using Nop.Services.Discounts
+@inject IDiscountService discountService
+
+@{
+    const string code = "BOOKNEST10";
+    const string requestKey = "Bloom.BookNestCouponOffer";
+    if (!Context.Items.TryGetValue(requestKey, out var offer))
+    {
+        var discounts = await discountService.GetAllDiscountsAsync(couponCode: code);
+        offer = discounts.FirstOrDefault(discount =>
+            discount.RequiresCouponCode && discount.UsePercentage && discount.DiscountPercentage > 0 &&
+            (discount.DiscountType == DiscountType.AssignedToOrderTotal ||
+             discount.DiscountType == DiscountType.AssignedToOrderSubTotal));
+        Context.Items[requestKey] = offer;
+    }
+}
+
+@if (Model is > 0 && offer is Discount discountOffer)
+{
+    var discounted = await priceFormatter.FormatPriceAsync(Model.Value * (1 - discountOffer.DiscountPercentage / 100));
+    <span class="booknest-coupon-offer">
+        <strong class="booknest-coupon-price">@discounted</strong>
+        <span class="booknest-coupon-code">−@(discountOffer.DiscountPercentage.ToString("0.##"))% with <bdi>@code</bdi></span>
+    </span>
+}

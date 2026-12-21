@@ -1,4 +1,4 @@
-﻿@model ProductOverviewModel
+@model ProductOverviewModel
 
 @using Nop.Core
 @using Nop.Core.Domain.Catalog
@@ -120,6 +120,10 @@
                     <span class="price old-price">@Model.ProductPrice.OldPrice</span>
                 }
                 <span class="price actual-price">@Model.ProductPrice.Price</span>
+                @if (!Model.ProductPrice.HidePrices && Model.ProductPrice.PriceValue > 0 && !Model.ProductPrice.DisableBuyButton)
+                {
+                    @await Html.PartialAsync("_BookNestCouponOffer", Model.ProductPrice.PriceValue)
+                }
                 @if (Model.ProductPrice.DisplayTaxShippingInfo)
                 {
                     var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;

@@ -1,4 +1,4 @@
-﻿@model ProductDetailsModel
+@model ProductDetailsModel
 
 @using Nop.Core.Domain.Catalog
 @using Nop.Core.Domain.Seo
@@ -97,7 +97,13 @@
                             var dataDictPrice = new ViewDataDictionary(ViewData);
                             dataDictPrice.TemplateInfo.HtmlFieldPrefix = $"price_{Model.Id}";
                             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductPriceTop, additionalData = Model })
-                            @await Html.PartialAsync("_ProductPrice", Model.ProductPrice, dataDictPrice)
+                            <div class="booknest-detail-pricing">
+                                @await Html.PartialAsync("_ProductPrice", Model.ProductPrice, dataDictPrice)
+                                @if (!Model.ProductPrice.CallForPrice && !Model.ProductPrice.CustomerEntersPrice && !Model.ProductPrice.IsRental && !Model.ProductAttributes.Any() && Model.ProductPrice.PriceValue > 0)
+                                {
+                                    @await Html.PartialAsync("_BookNestCouponOffer", Model.ProductPrice.PriceValue)
+                                }
+                            </div>
                             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductPriceBottom, additionalData = Model })
                         }
                         @if (!string.IsNullOrEmpty(Model.ShortDescription))
