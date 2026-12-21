@@ -10,15 +10,32 @@ Book Nest started with a question: *What do you buy for someone who loves readin
 
 ## Explore the store
 
-| Books | Reading Accessories |
-| :---: | :---: |
-| <img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/books-category.webp" width="360" alt="Book Nest Books collection"> | <img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/accessories-category.webp" width="360" alt="Book Nest Reading Accessories collection"> |
-| Fantasy, mystery, self-development, and psychology. | Bookmarks and little extras for everyday reading. |
+### 01 · Books
 
-| Cozy Time | Book Gifts |
-| :---: | :---: |
-| <img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/cozy-category.webp" width="360" alt="Book Nest Cozy Time collection"> | <img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/gifts-category.webp" width="360" alt="Book Nest Book Gifts collection"> |
-| Mugs, reading lights, and cozy essentials. | Ready-to-give sets for people who love books. |
+From fantasy and mystery to self-development and psychology.
+
+<img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/books-category.webp" alt="Book Nest Books collection" width="640">
+
+### 02 · Reading Accessories
+
+Bookmarks and little extras that make reading more enjoyable.
+
+<img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/accessories-category.webp" alt="Book Nest Reading Accessories collection" width="640">
+
+### 03 · Cozy Time
+
+Mugs and reading lights for a quiet evening with a book.
+
+<img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/cozy-category.webp" alt="Book Nest Cozy Time collection" width="640">
+
+### 04 · Book Gifts
+
+Ready-to-give sets for the reader on your list.
+
+<img src="src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/gifts-category.webp" alt="Book Nest Book Gifts collection" width="640">
+
+---
+
 
 ## What I built
 
