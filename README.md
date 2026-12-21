@@ -6,15 +6,15 @@ Book Nest started with a question: *What do you buy for someone who loves readin
 
 ## Homepage video
 
-https://github.com/user-attachments/assets/4248ced9-0887-467b-a5d9-cd2ef0d5d373
+https://github.com/user-attachments/assets/d1a08116-b72b-40de-a186-fbc26f613d32
 
-[Open the MP4 directly](https://raw.githubusercontent.com/Deyaa-Alwardat/book-nest/main/src/Presentation/Nop.Web/Themes/Bloom/Content/images/booknest-reading-edit/gift-box-hero.mp4)
+A short preview of the animated library hero: warm light, a gentle zoom, and the headline reveal.
 
 Explore four collections: **Books**, **Reading Accessories**, **Cozy Time**, and **Book Gifts**.
 
 ## What I built
 
-- **Storefront:** I customized the nopCommerce Bloom theme with Book Nest branding, a responsive storefront, and a reading-themed homepage with a gift-box video.
+- **Storefront:** I customized the nopCommerce Bloom theme with Book Nest branding, a responsive storefront, and a reading-themed homepage with an animated library hero and a separate gift-box video.
 - **Shopping:** Customers can browse the four collections, view product details, save favorites, and add items to the cart. When the configured **BOOKNEST10** voucher is active, eligible products show a preview of the **10% discount**. Customers enter the code in the cart to apply it.
 - **AI Gift Assistant:** A Jotform AI widget helps customers find books and reading gifts based on who they're shopping for and how much they want to spend. Try: *“What can I get a friend who loves reading for under $20?”*
 - **Checkout and feedback:** nopCommerce handles the cart, checkout, orders, and discounts. The demo uses **PayPal Sandbox** when configured. Customers can leave one store rating per paid order.
